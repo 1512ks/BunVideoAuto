@@ -1,0 +1,26 @@
+{
+  "_doc": "Cấu hình & registry global tái dùng across video. Prompt-er đọc để chèn cref/token chính xác. KHÔNG ghim SREF/profile — style do IMAGE/VIDEO STYLE anchor quyết định.",
+  "style_sref": "",
+  "stylize": 750,
+  "version": "6.1",
+  "default_engine": "seedance",
+  "negative": "--no western cartoon, pixar, modern clothes, photorealism, watermark, text",
+  "characters": [
+    {
+      "name": "Nam chính (tu sĩ / nho sinh)",
+      "archetype": "male_cultivator",
+      "token": "handsome young male cultivator-scholar, long black hair in jade crown, white-blue silk hanfu, resolute eyes",
+      "cref_url": "",
+      "cw": 100,
+      "lora_path": ""
+    },
+    {
+      "name": "Yêu Hậu",
+      "archetype": "fox_spirit",
+      "token": "alluring demon empress, phoenix crown, red and purple silk dress, glowing purple fox eyes, seductive smile, purple phantom fox aura",
+      "cref_url": "",
+      "cw": 100,
+      "lora_path": ""
+    }
+  ]
+}

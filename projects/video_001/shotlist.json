@@ -1,0 +1,130 @@
+{
+  "_agent": "DIRECTOR / Prompt-er",
+  "_note": "Demo. KHÔNG dùng SREF/profile; cref_url nhân vật để trống tới khi gen turnaround. Đuôi MJ chuẩn = stylize + negative.",
+  "video_id": "video_001",
+  "meta": {
+    "usp": "Chiến Tranh Phe",
+    "core_message": "Chọn phe. Mọi hành động của ngươi định đoạt thắng bại của cả thế giới.",
+    "total_duration_sec": 30,
+    "aspect_ratio": "9:16",
+    "style_sref": "",
+    "stylize": 750,
+    "narration_lang": "zh-CN",
+    "subtitle_lang": "vi",
+    "hook_type": "Shock Visual + In Medias Res",
+    "emotion": "Hồi hộp + khao khát bứt phá"
+  },
+  "characters_used": [
+    { "name": "Tu sĩ Truyền Thống (nam chính)", "token": "handsome young male cultivator, long black hair in jade crown, flowing white and gold silk hanfu, resolute sharp eyes", "cref_url": "", "cw": 100, "faction": "Truyền Thống" },
+    { "name": "Ma tu Đối Địch", "token": "wild crimson-haired demonic cultivator, black iron armor, glowing red eyes, dark purple aura", "cref_url": "", "cw": 100, "faction": "Đối Địch" }
+  ],
+  "shots": [
+    {
+      "id": 1, "beat": "HOOK", "duration_sec": 3, "camera": "ELS / low-angle tilt",
+      "description_vi": "Mặt Trời Hệ Thống khổng lồ nứt đôi: nửa vàng rực, nửa hắc hóa tím-đen; ranh giới rung, hắc hóa lấn.",
+      "midjourney_prompt": "epic low-angle wide shot, colossal celestial sun in the sky split into two halves, one radiant golden light, the other corrupted by dark purple void eclipse, trembling dividing boundary, vast world of clouds and mountains below, cinematic donghua 3D, Unreal Engine 5, volumetric god rays, spirit particles --ar 9:16 --stylize 750 --no western cartoon, pixar, modern clothes, deformed hands, watermark",
+      "midjourney_cref": "",
+      "seedance_prompt": "the dividing line between the golden and dark-eclipsed halves of the giant sun slowly trembles and creeps toward gold, dark energy seeping in, clouds drift, majestic ominous, 3s",
+      "keyframe_file": "keyframes/shot_01.png", "clip_file": "clips/shot_01.mp4",
+      "narration_zh": "天地分裂，系统之日将被黑化！", "subtitle_vi": "Thiên địa phân liệt — Mặt Trời Hệ Thống sắp bị hắc hóa!",
+      "text_overlay": "☀️ ⚔️ 🌑", "sfx": "chuông tiên môn ngân rộng + sấm rền siêu trầm (轰隆) + gió", "status": "pending"
+    },
+    {
+      "id": 2, "beat": "SETUP", "duration_sec": 3, "camera": "WIDE establishing",
+      "description_vi": "Toàn cảnh đại quân chia 2 phe dưới mặt trời: phe vàng (Truyền Thống) đối đầu phe hắc khí (Đối Địch).",
+      "midjourney_prompt": "epic wide establishing shot, two vast armies of cultivators facing off under the split sun, left side bathed in golden Yang light with ivory-gold banners, right side wreathed in purple-black Yin smoke with blood-red banners, cinematic donghua 3D, Unreal Engine 5, volumetric light, spirit particles --ar 9:16 --stylize 750 --no western cartoon, pixar, modern clothes, deformed hands, watermark",
+      "midjourney_cref": "",
+      "seedance_prompt": "slow aerial dolly forward over the two opposing cultivator armies, banners ripple, gold light and dark smoke rising toward the sun, epic scale, 3s",
+      "keyframe_file": "keyframes/shot_02.png", "clip_file": "clips/shot_02.mp4",
+      "narration_zh": "万千修士，各归一方……", "subtitle_vi": "Vạn ngàn tu sĩ, mỗi người một phe...",
+      "text_overlay": "", "sfx": "trống trận gõ chậm + đám đông xa", "status": "pending"
+    },
+    {
+      "id": 3, "beat": "SETUP+BUT", "duration_sec": 3, "camera": "CLOSE-UP",
+      "description_vi": "Cận ma tu Đối Địch cười tà, mắt đỏ; sát khí đen từ tay bay lên nhập mặt trời → hắc hóa lấn (504/496).",
+      "midjourney_prompt": "extreme close-up, wild crimson-haired demonic cultivator, glowing red eyes, sinister smile, dark purple aura, black iron armor, dark energy rising from his hand, donghua 3D, high contrast, Unreal Engine 5 --ar 9:16 --cref <URL_MaTu> --cw 100 --stylize 750 --no western cartoon, pixar, modern clothes, deformed hands, watermark",
+      "midjourney_cref": "<URL_MaTu>",
+      "seedance_prompt": "slow push-in on the demonic cultivator's sinister smile, dark purple energy streams upward from him into the eclipsed half of the sun, light-absorbing Yin fog, 3s",
+      "keyframe_file": "keyframes/shot_03.png", "clip_file": "clips/shot_03.mp4",
+      "narration_zh": "但对敌一方，只差一步吞噬光明。", "subtitle_vi": "NHƯNG phe Đối Địch chỉ còn một bước nuốt trọn ánh sáng.",
+      "text_overlay": "504 — 496", "sfx": "linh khí tà hút (riser tối) + cười khẽ", "status": "pending"
+    },
+    {
+      "id": 4, "beat": "THEREFORE", "duration_sec": 3, "camera": "FS / worm's eye + push-in",
+      "description_vi": "Nam chính Truyền Thống đột phá: sóng xung kích vàng kim bùng nổ quanh thân.",
+      "midjourney_prompt": "full shot, worm's eye view, handsome young male cultivator in white and gold silk hanfu, levitating as a massive golden energy shockwave erupts around him, robes blasting in wind, glowing forehead sigil, dense gold spirit particles, donghua 3D, Unreal Engine 5, volumetric light --ar 9:16 --cref <URL_NamChinh> --cw 100 --stylize 750 --no western cartoon, pixar, modern clothes, deformed hands, watermark",
+      "midjourney_cref": "<URL_NamChinh>",
+      "seedance_prompt": "low worm's-eye, the cultivator levitates as a golden radial shockwave expands outward pushing back fog, robes and hair blasting upward, slow-motion impact, 3s",
+      "keyframe_file": "keyframes/shot_04.png", "clip_file": "clips/shot_04.mp4",
+      "narration_zh": "所以，你的每一次突破、", "subtitle_vi": "VÌ VẬY, mỗi lần đột phá của ngươi,",
+      "text_overlay": "ẦM", "sfx": "impact slam + linh khí đột phá (đột phá bùng nổ trầm)", "status": "pending"
+    },
+    {
+      "id": 5, "beat": "THEREFORE", "duration_sec": 3, "camera": "CRANE up / tilt",
+      "description_vi": "Cột sáng vàng từ nam chính vọt lên nhập nửa sáng của mặt trời → ranh giới bị đẩy lùi về vàng.",
+      "midjourney_prompt": "sweeping crane shot, a towering column of golden light rising from the ground into the bright golden half of the split celestial sun, golden energy ribbons coiling upward, the dividing boundary pushed back toward gold, epic donghua 3D VFX, Unreal Engine 5 --ar 9:16 --stylize 750 --no western cartoon, pixar, modern clothes, deformed hands, watermark",
+      "midjourney_cref": "",
+      "seedance_prompt": "camera cranes up following a vertical gold light column into the sun, the gold half brightens and the boundary visibly shifts back against the dark, energy ribbons spiral, 3s",
+      "keyframe_file": "keyframes/shot_05.png", "clip_file": "clips/shot_05.mp4",
+      "narration_zh": "每一场胜负，皆撼动乾坤！", "subtitle_vi": "mỗi trận thắng thua đều chấn động càn khôn!",
+      "text_overlay": "", "sfx": "năng lượng trào dâng (surge) + chuông ngân", "status": "pending"
+    },
+    {
+      "id": 6, "beat": "REVEAL bot", "duration_sec": 3, "camera": "STATIC (UI lock)",
+      "description_vi": "Ngọc giản (Thần Cơ) lơ lửng chiếu bảng holographic tự cộng điểm phe: +25 Phi Thăng, +100 Lật đổ Hoàng Thượng.",
+      "midjourney_prompt": "floating ancient green jade slip casting a glowing holographic interface screen, glowing golden calligraphic text lines tallying faction points '+25 +100', neon cyan backlight, scanlines, sci-fi xianxia fusion, shallow depth of field, donghua 3D --ar 9:16 --stylize 750 --no western cartoon, pixar, modern clothes, deformed hands, watermark",
+      "midjourney_cref": "",
+      "seedance_prompt": "static locked shot, the jade slip's holographic screen ripples as glowing gold point-numbers scroll upward and lock in, cyan scan line sweeps, background out of focus, 3s",
+      "keyframe_file": "keyframes/shot_06.png", "clip_file": "clips/shot_06.mp4",
+      "narration_zh": "神机在手，功勋自归本阵。", "subtitle_vi": "Thần Cơ tại thủ — công lao tự quy về phe ngươi.",
+      "text_overlay": "+25 · +100", "sfx": "giao diện cổ-công nghệ (crystal pluck) + ding cộng điểm", "status": "pending"
+    },
+    {
+      "id": 7, "beat": "THEREFORE montage", "duration_sec": 3, "camera": "WIDE / whip-pan transition",
+      "description_vi": "Montage chớp: quan lật đổ Hoàng Thượng (luồng sáng lớn), kiếm tu thắng PvP, pet tiến hóa — mỗi cái dồn sáng về mặt trời.",
+      "midjourney_prompt": "dynamic montage frame, an official storming a grand red-pillared imperial hall as a huge beam of light erupts, intercut energy streams flying toward the split sun, motion blur, donghua 3D, Unreal Engine 5, cinematic --ar 9:16 --stylize 750 --no western cartoon, pixar, modern clothes, deformed hands, watermark",
+      "midjourney_cref": "",
+      "seedance_prompt": "fast whip-pan transition between quick actions (hall overthrow, sword clash win, pet evolving), each emitting a light stream that flies toward the sun, heavy motion blur ending on the sun, 3s",
+      "keyframe_file": "keyframes/shot_07.png", "clip_file": "clips/shot_07.mp4",
+      "narration_zh": "", "subtitle_vi": "+100 Lật đổ Hoàng Thượng · +5 Thắng PvP · +3 Tiến hóa Pet",
+      "text_overlay": "+100 · +5 · +3", "sfx": "whip-pan whoosh x3 + va chạm + reo hò", "status": "pending"
+    },
+    {
+      "id": 8, "beat": "PAYOFF", "duration_sec": 3, "camera": "WIDE crane",
+      "description_vi": "Cao trào: ranh giới mặt trời bị đẩy mạnh về vàng, cả 2 phe dồn sáng/hắc khí cực hạn, va chạm giữa trời.",
+      "midjourney_prompt": "epic wide crane shot, the split celestial sun at climax, golden light and dark eclipse clashing along the boundary, streams of gold and purple energy surging from two armies below, shockwave at the dividing line, donghua 3D, Unreal Engine 5, volumetric --ar 9:16 --stylize 750 --no western cartoon, pixar, modern clothes, deformed hands, watermark",
+      "midjourney_cref": "",
+      "seedance_prompt": "camera cranes back as gold and dark energy violently clash at the sun's boundary, a bright shockwave ripples outward, the gold half surges forward, climactic, 3s",
+      "keyframe_file": "keyframes/shot_08.png", "clip_file": "clips/shot_08.mp4",
+      "narration_zh": "一念之间，逆转苍穹！", "subtitle_vi": "Một niệm xoay chuyển — đảo ngược thương khung!",
+      "text_overlay": "", "sfx": "BEAT DROP: trống + 808 + pipa giật, năng lượng nổ", "status": "pending"
+    },
+    {
+      "id": 9, "beat": "CTA+LOOP", "duration_sec": 6, "camera": "POV / 180 arc → end card",
+      "description_vi": "POV bàn tay kết ấn → ấn ký hệ thống (logo huy hiệu S vàng) bừng sáng; end-card; lia về mặt trời rung (loop).",
+      "midjourney_prompt": "first-person POV, a hand forming a seal gesture conjuring a glowing golden emblem in the air — an ornate diamond gear crest with a gold letter 'S' at center, radiant golden burst behind it, donghua 3D, cinematic, Unreal Engine 5 --ar 9:16 --stylize 750 --no western cartoon, pixar, modern clothes, deformed hands, watermark",
+      "midjourney_cref": "",
+      "seedance_prompt": "the golden S-emblem crest spins and flares with radiant light rays (use logo image as reference / overlay), then camera pulls back to the trembling split sun matching the opening frame for a seamless loop, 6s",
+      "keyframe_file": "keyframes/shot_09.png", "clip_file": "clips/shot_09.mp4",
+      "narration_zh": "择你之阵，主宰天下。超级系统，此刻降临。", "subtitle_vi": "Chọn phe của ngươi, làm chủ thiên hạ. Hệ Thống Siêu Cấp — giáng lâm ngay.",
+      "text_overlay": "Gõ !toi · chọn phe ☀️/🌑 · link ở bio", "sfx": "emblem flare (impact + sparkle) + choose ding; nhạc fade ra sáo Dongxiao", "status": "pending"
+    }
+  ],
+  "audio": {
+    "voiceover_engine": "CosyVoice 2",
+    "voiceover_voice": "giọng nam trầm hùng donghua (cổ ngữ, ngắt nhịp uy lực)",
+    "music_track": "",
+    "music_mood": "epic xianxia hybrid (guzheng+pipa+trống trận+808 sub-bass). Hook 120BPM → Build 130-135 → Drop ở shot 8 ~140 → Outro sáo Dongxiao",
+    "music_structure": "Intro/Hook (0-3) → Build (3-15) → Silence beat ngắn trước shot 8 → Drop (shot 8) → Outro/Loop (shot 9)",
+    "mix_note": "Sidechain duck nhạc dưới VO (thr -24dB, ratio 4:1); VO peak -2dBFS HPF 80Hz; kinetic subtitle vì >70% tắt tiếng; bass harmonic excitation 150-300Hz cho loa điện thoại; -9 LUFS"
+  },
+  "assembly": {
+    "editor": "",
+    "subtitle_style": "Kinetic — chữ thư pháp vàng phóng to theo nhịp VO + chữ tượng thanh (ẦM/XOẸT) khớp SFX",
+    "end_card": "Logo emblem S vàng xoay + tia sáng · 'Hệ Thống Siêu Cấp' · #hethongsieucap",
+    "cta_text": "Gõ !toi để chọn phe — link mời ở bio (first-comment ghim)",
+    "loop_note": "shot 9 kết bằng mặt trời rung khớp hệt shot 1 → Satisfying Loop",
+    "comment_bait": "Ngươi chọn ☀️ Truyền Thống hay 🌑 Đối Địch? Comment phe của ngươi!",
+    "platform_push": "Caption + first-comment + hashtag theo push_guide (broad+niche+#hethongsieucap)"
+  }
+}

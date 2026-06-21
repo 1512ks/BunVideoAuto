@@ -1,0 +1,10 @@
+# Local IDE settings
+.claude/
+.gemini/
+.idea/
+.vscode/
+
+# OS generated files
+Thumbs.db
+Desktop.ini
+.DS_Store

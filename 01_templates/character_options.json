@@ -1,0 +1,152 @@
+{
+  "_doc": "Data nạp cho biểu mẫu icon Character Builder. Mỗi field = 1 nhóm button/dropdown. Chọn 'archetype' sẽ prefill token + các default; user override các field khác. App ghép theo 'assembly'.",
+  "assembly": {
+    "turnaround_template": "character sheet, turnaround views, front view, 3/4 view, side view, {token}{costume_extra}{cultivation_path}, neutral expression, white studio background, {style_anchors} --ar 16:9 --v {v} --stylize {stylize} {negative}",
+    "scene_template": "{shot_size}, {token}{costume_extra}{realm_aura}{faction}{weapon}{aura_fx}, {expression}, {style_anchors} --ar 9:16 --cref {cref_url} --cw {cw} --v {v} --stylize {stylize} {negative}",
+    "style_anchors": "3D donghua style, Unreal Engine 5 render, subsurface scattering skin, volumetric light, cinematic",
+    "negative": "--no western cartoon, pixar, modern clothes, photorealism, watermark, text",
+    "note": "scene_template chỉ dùng khi đã có cref_url. Bỏ qua các token rỗng. cw mặc định 100; đặt 0 khi muốn giữ mặt nhưng đổi trang phục."
+  },
+  "defaults": { "v": "6.1", "stylize": 500, "cw": 100 },
+  "fields": [
+    {
+      "id": "archetype",
+      "label": "Nguyên mẫu (Archetype)",
+      "type": "select",
+      "prefills": ["token", "default_palette", "default_weapon", "default_aura"],
+      "options": [
+        { "value": "male_cultivator", "label": "Nam chính tu sĩ", "token": "handsome young male cultivator, long black hair in jade crown, flowing white and cyan silk hanfu, resolute sharp eyes", "default_palette": "orthodox", "default_weapon": "glowing ancient sword on back", "default_aura": "swirling light-blue spirit qi" },
+        { "value": "female_fairy", "label": "Nữ chính / Tiên tử", "token": "breathtaking Chinese fairy, translucent porcelain skin, pink and white silk Qixiong Ruqun, long flying ribbons, gentle eyes", "default_palette": "fairy", "default_weapon": "glowing jade flute", "default_aura": "glowing cherry blossom petals" },
+        { "value": "grandmaster", "label": "Sư tôn / Lão tổ", "token": "ancient Daoist grandmaster, long snow-white hair and beard, grey-silver robes with cloud embroidery, profound wise gaze", "default_palette": "orthodox", "default_weapon": "spiritual fly-whisk", "default_aura": "giant slow-rotating Yin-Yang diagram behind back" },
+        { "value": "demonic_warlord", "label": "Phản diện ma đạo", "token": "wild crimson-haired demonic warlord, black iron armor, sharp pauldrons, glowing red eyes, intense malicious expression", "default_palette": "demonic", "default_weapon": "corrupted dark sword with black flame", "default_aura": "black flame and dense dark mist" },
+        { "value": "fox_spirit", "label": "Yêu / hồ ly nhân hình", "token": "alluring female nine-tailed fox spirit, white fox ears, revealing red silk dress, glowing purple eyes, seductively smiling", "default_palette": "demonic", "default_weapon": "feather magic fan", "default_aura": "glowing purple phantom fox tails behind her" },
+        { "value": "divine_dragon", "label": "Linh thú / Thần thú (rồng)", "token": "massive Chinese azure dragon, metallic blue-green scales, glowing golden eyes, surrounding lightning sparks", "default_palette": "divine", "default_weapon": "floating dragon pearl at chest", "default_aura": "golden lightning and sacred fire enveloping its body" },
+        { "value": "royalty", "label": "Hoàng tộc / Công chúa", "token": "noble Chinese princess, heavy gold crown with pearls, crimson-gold embroidered phoenix robe, elegant high-class posture", "default_palette": "royal", "default_weapon": "jade-inlaid folding fan", "default_aura": "soft golden dust halo" },
+        { "value": "sword_cultivator", "label": "Kiếm tu", "token": "stern male sword cultivator, high ponytail, tight-fitting silver-grey martial robes, sharp cold eyes", "default_palette": "orthodox", "default_weapon": "floating ancient flying sword", "default_aura": "thousands of sharp silver sword-qi streaks" },
+        { "value": "alchemist", "label": "Đan tu", "token": "serene female alchemist, green-white linen robes, wooden hairpins, holding a small glowing emerald-green jade alchemy crucible", "default_palette": "herbal", "default_weapon": "glowing jade alchemy crucible", "default_aura": "fragrant green herbal smoke" },
+        { "value": "body_cultivator", "label": "Thể tu", "token": "muscular male body cultivator, sleeveless bronze leather armor, glowing ancient runes etched on skin, fierce warrior expression", "default_palette": "earthen", "default_weapon": "metal gauntlets / bare fists", "default_aura": "rising heat haze like molten lava" },
+        { "value": "spell_cultivator", "label": "Pháp tu", "token": "mystical spell cultivator, dark starry blue robes, glowing runic spell patterns, floating glowing purple magic arrays", "default_palette": "demonic", "default_weapon": "floating Ba-Gua spell array and talismans", "default_aura": "rotating chains of glowing ancient glyphs" },
+        { "value": "hermit_sage", "label": "Ẩn sĩ / Cao nhân", "token": "rustic old Chinese sage, messy grey hair, worn linen clothes, holding bamboo staff, peaceful enlightened expression", "default_palette": "earthen", "default_weapon": "bamboo smoking pipe / wine gourd", "default_aura": "gentle natural wind, no flashy halo" },
+        { "value": "female_assassin", "label": "Nữ sát thủ / Nữ hiệp", "token": "fierce female assassin, black bamboo hat, face half-masked, tight black leather night-suit, drawing twin poisoned daggers", "default_palette": "demonic", "default_weapon": "twin daggers / hidden needles", "default_aura": "trailing faint shadow streaks" }
+      ]
+    },
+    {
+      "id": "gender", "label": "Giới tính", "type": "buttons",
+      "options": [
+        { "value": "male", "fragment": "male" },
+        { "value": "female", "fragment": "female" },
+        { "value": "nonhuman", "fragment": "non-human being" }
+      ]
+    },
+    {
+      "id": "age_aura", "label": "Tuổi / khí chất", "type": "buttons",
+      "options": [
+        { "value": "youth", "fragment": "teenage youthful" },
+        { "value": "young_adult", "fragment": "young adult" },
+        { "value": "mature", "fragment": "mature middle-aged" },
+        { "value": "elder", "fragment": "ancient elder" }
+      ]
+    },
+    {
+      "id": "hair_color", "label": "Màu tóc", "type": "buttons",
+      "options": [
+        { "value": "black", "fragment": "black hair" },
+        { "value": "white", "fragment": "snow-white hair" },
+        { "value": "silver", "fragment": "silver hair" },
+        { "value": "crimson", "fragment": "crimson red hair" },
+        { "value": "purple", "fragment": "dark purple hair" }
+      ]
+    },
+    {
+      "id": "hair_style", "label": "Kiểu tóc", "type": "buttons",
+      "options": [
+        { "value": "ponytail_crown", "fragment": "long hair in a high ponytail with jade crown" },
+        { "value": "phoenix_bun", "fragment": "elaborate phoenix-style updo with hairpin" },
+        { "value": "flowing", "fragment": "long flowing loose hair" },
+        { "value": "twig_bun", "fragment": "simple bun held by a dry twig" },
+        { "value": "braided", "fragment": "long braided hair" }
+      ]
+    },
+    {
+      "id": "costume_type", "label": "Phục trang", "type": "buttons", "maps_to": "costume_extra",
+      "options": [
+        { "value": "hanfu", "fragment": ", layered flowing hanfu" },
+        { "value": "daopao", "fragment": ", taoist robe with cloud embroidery" },
+        { "value": "heavy_armor", "fragment": ", ornate heavy battle armor" },
+        { "value": "leather_armor", "fragment": ", dark leather light armor" },
+        { "value": "qixiong_ruqun", "fragment": ", flowing Qixiong Ruqun silk dress" },
+        { "value": "night_suit", "fragment": ", tight dark night-stalker suit" },
+        { "value": "brocade", "fragment": ", high-grade brocade robe with gold-thread embroidery" }
+      ]
+    },
+    {
+      "id": "palette", "label": "Phe / Bảng màu", "type": "buttons",
+      "options": [
+        { "value": "orthodox", "fragment": "ivory white and jade green palette, silver embroidery, luminous Yang aura" },
+        { "value": "demonic", "fragment": "olive black robes, blood-red and dark purple trim, light-absorbing Yin aura" },
+        { "value": "royal", "fragment": "crimson and gold phoenix-embroidered robe, imperial gold accents" },
+        { "value": "fairy", "fragment": "pink and white ethereal silk, soft pastel tones" },
+        { "value": "herbal", "fragment": "green and white linen, earthy herbal tones" },
+        { "value": "earthen", "fragment": "brown, iron-grey and bronze rugged tones" },
+        { "value": "divine", "fragment": "thunder-blue and mythical gold palette" }
+      ]
+    },
+    {
+      "id": "realm", "label": "Cảnh giới tu vi", "type": "buttons", "maps_to": "realm_aura",
+      "options": [
+        { "value": "mortal", "fragment": ", plain rough cloth, no aura", "particles": "none" },
+        { "value": "initiate", "fragment": ", faint pale-blue mist around wrists, sword with soft glowing edge", "particles": "sparse, slow" },
+        { "value": "master", "fragment": ", swirling vortex of radiant energy, glowing forehead sigil, dense spirit particles", "particles": "dense vortex" },
+        { "value": "deity", "fragment": ", emissive translucent celestial silk, iridescent full-body halo, slow-rotating divine halo behind head, space refraction", "particles": "extremely dense" }
+      ]
+    },
+    {
+      "id": "cultivation_path", "label": "Hệ tu luyện (nếu là tu sĩ)", "type": "buttons", "maps_to": "cultivation_path", "optional": true,
+      "options": [
+        { "value": "sword", "fragment": ", surrounded by floating swords, sword-qi" },
+        { "value": "alchemy", "fragment": ", holding a glowing alchemy crucible, herbal smoke" },
+        { "value": "body", "fragment": ", glowing runes on muscular body, physical energy bursts" },
+        { "value": "spell", "fragment": ", floating glowing magic arrays and talismans" }
+      ]
+    },
+    {
+      "id": "faction", "label": "Tông môn (tùy chọn)", "type": "text+color", "maps_to": "faction", "optional": true,
+      "template": ", member of {name} sect, {color} sect colors with engraved emblem"
+    },
+    {
+      "id": "weapon", "label": "Pháp bảo / vũ khí", "type": "text_prefill", "maps_to": "weapon", "prefill_from": "archetype.default_weapon",
+      "template": ", holding {value}"
+    },
+    {
+      "id": "aura_fx", "label": "Aura / hiệu ứng", "type": "text_prefill", "maps_to": "aura_fx", "prefill_from": "archetype.default_aura",
+      "template": ", {value}"
+    },
+    {
+      "id": "expression", "label": "Biểu cảm", "type": "buttons", "maps_to": "expression",
+      "options": [
+        { "value": "resolute", "fragment": "resolute determined expression" },
+        { "value": "melancholic", "fragment": "melancholic sorrowful expression" },
+        { "value": "fierce", "fragment": "fierce malicious expression" },
+        { "value": "serene", "fragment": "serene peaceful expression" },
+        { "value": "seductive", "fragment": "seductive smiling expression" },
+        { "value": "cold", "fragment": "cold emotionless expression" }
+      ]
+    },
+    {
+      "id": "shot_size", "label": "Cỡ cảnh (chế độ Cảnh động)", "type": "buttons", "maps_to": "shot_size", "only_when": "mode=scene",
+      "options": [
+        { "value": "full", "fragment": "full body shot" },
+        { "value": "medium", "fragment": "medium shot" },
+        { "value": "closeup", "fragment": "close-up portrait" },
+        { "value": "low_angle", "fragment": "dramatic low angle full shot" }
+      ]
+    },
+    {
+      "id": "mode", "label": "Loại ảnh", "type": "radio",
+      "options": [
+        { "value": "turnaround", "label": "Turnaround sheet (gen lần đầu, lấy cref)", "uses": "turnaround_template" },
+        { "value": "scene", "label": "Cảnh động (đã có cref)", "uses": "scene_template" }
+      ]
+    }
+  ]
+}

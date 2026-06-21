@@ -1,0 +1,130 @@
+{
+  "_agent": "DIRECTOR / Prompt-er",
+  "_note": "Demo video_002. KHÔNG dùng SREF/profile cố định; cref nhân vật chưa set (gen turnaround nếu muốn khóa). Seedance reuse/tinh chỉnh từ script.md.",
+  "video_id": "video_002",
+  "meta": {
+    "usp": "Quan Phủ — 2 con đường làm quan",
+    "core_message": "Làm quan: chính đạo khổ luyện hay đường tắt bán mình — ngươi chọn gì?",
+    "total_duration_sec": 30,
+    "aspect_ratio": "9:16",
+    "style_sref": "",
+    "stylize": 750,
+    "narration_lang": "zh-CN",
+    "subtitle_lang": "vi",
+    "hook_type": "POV + Curiosity (lựa chọn đạo đức)",
+    "emotion": "Tò mò + tranh luận (comment-bait)"
+  },
+  "characters_used": [
+    { "name": "Yêu Hậu (demon empress)", "token": "alluring demon empress, phoenix crown, red and purple silk dress, glowing purple fox eyes, seductive smile, purple phantom fox aura", "cref_url": "", "cw": 100, "faction": "Tà (Yêu Hậu)" },
+    { "name": "Nam chính (tu sĩ / nho sinh)", "token": "handsome young male cultivator-scholar, long black hair in jade crown, white-blue silk hanfu, resolute eyes", "cref_url": "", "cw": 100, "faction": "Chính đạo" }
+  ],
+  "shots": [
+    {
+      "id": 1, "beat": "HOOK", "duration_sec": 3, "camera": "POV / Close",
+      "description_vi": "POV tĩnh thất nến lay; khói hồng-tím cuộn, bóng Yêu Hậu hiện sau lưng.",
+      "midjourney_prompt": "first-person POV inside a candlelit ancient meditation chamber, swirling pink-purple mist, silhouette of an alluring demon empress materializing behind, eerie seductive mood, cinematic donghua 3D, Unreal Engine 5, volumetric light --ar 9:16 --stylize 750 --no western cartoon, pixar, modern clothes, deformed hands, watermark",
+      "midjourney_cref": "",
+      "seedance_prompt": "first-person POV inside a candlelit meditation chamber, pink-purple mist swirls and a demon empress silhouette materializes behind, candle flames flicker, eerie seductive, 3s",
+      "keyframe_file": "keyframes/shot_01.png", "clip_file": "clips/shot_01.mp4",
+      "narration_zh": "闭关之夜，妖后忽现，许你一步登天。", "subtitle_vi": "Đêm bế quan, Yêu Hậu hiện ra, hứa cho ngươi một bước lên mây.",
+      "text_overlay": "🦊❓", "sfx": "chuông trầm + tơ lụa sột soạt + linh khí mờ", "status": "pending"
+    },
+    {
+      "id": 2, "beat": "SETUP", "duration_sec": 3, "camera": "MCU",
+      "description_vi": "Cận Yêu Hậu mũ phượng, váy đỏ-tím, mắt hồ ly tím, cười mê hoặc, chìa tay.",
+      "midjourney_prompt": "medium close-up, alluring demon empress, phoenix crown, red and purple silk dress, glowing purple fox eyes, seductive smile, extending her hand, purple phantom fox aura, donghua 3D, Unreal Engine 5, cinematic --ar 9:16 --stylize 750 --no western cartoon, pixar, modern clothes, deformed hands, watermark",
+      "midjourney_cref": "",
+      "seedance_prompt": "medium close-up, demon empress with phoenix crown and red-purple silk, glowing purple fox eyes, slow push-in as she smiles and extends her hand, purple fox aura drifting, 3s",
+      "keyframe_file": "keyframes/shot_02.png", "clip_file": "clips/shot_02.mp4",
+      "narration_zh": "「随我，一夜为官，何须苦读十年。」", "subtitle_vi": "\"Theo ta — một đêm làm quan, hà tất khổ đọc mười năm.\"",
+      "text_overlay": "", "sfx": "giọng nữ mê hoặc (whisper) + sáo tà", "status": "pending"
+    },
+    {
+      "id": 3, "beat": "SETUP", "duration_sec": 3, "camera": "Insert / push-in",
+      "description_vi": "Khế ước đỏ rực + ấn quan vàng son lơ lửng giữa tay Yêu Hậu.",
+      "midjourney_prompt": "insert macro shot, a glowing crimson contract scroll and a golden official seal floating above a palm, gold dust shimmering, tempting opulent glow, dark background, donghua 3D, Unreal Engine 5 --ar 9:16 --stylize 750 --no western cartoon, pixar, modern clothes, deformed hands, watermark",
+      "midjourney_cref": "",
+      "seedance_prompt": "insert push-in on a glowing crimson contract scroll and a golden official seal floating above a palm, gold dust shimmering, tempting opulent glow, 3s",
+      "keyframe_file": "keyframes/shot_03.png", "clip_file": "clips/shot_03.mp4",
+      "narration_zh": "黄金官印，富贵唾手可得……", "subtitle_vi": "Ấn quan vàng ròng, phú quý trong tầm tay...",
+      "text_overlay": "💰👑", "sfx": "ngân vang vàng kim + ding cám dỗ", "status": "pending"
+    },
+    {
+      "id": 4, "beat": "BUT", "duration_sec": 3, "camera": "Close / dolly-in",
+      "description_vi": "Xích linh khí đen-tím từ khế ước quấn cổ tay nhân vật; nét mặt do dự.",
+      "midjourney_prompt": "close-up, dark purple spirit-chains snaking from a contract and coiling around a wrist, a hesitant male cultivator's face in shallow focus behind, ominous binding mood, donghua 3D, Unreal Engine 5 --ar 9:16 --stylize 750 --no western cartoon, pixar, modern clothes, deformed hands, watermark",
+      "midjourney_cref": "",
+      "seedance_prompt": "slow dolly-in on a wrist as dark purple spirit-chains snake from the contract and coil around it, the cultivator's hesitant face in shallow focus, ominous binding, 3s",
+      "keyframe_file": "keyframes/shot_04.png", "clip_file": "clips/shot_04.mp4",
+      "narration_zh": "但契约之下，日日供奉灵气，否则——削职。", "subtitle_vi": "NHƯNG dưới khế ước, ngày ngày cống Linh Khí, bằng không — cách chức.",
+      "text_overlay": "⛓️ -Linh Khí", "sfx": "xích siết (metallic) + riser tối", "status": "pending"
+    },
+    {
+      "id": 5, "beat": "THEREFORE", "duration_sec": 3, "camera": "MS push-in (trường thi)",
+      "description_vi": "Đường khác: vào Trường Thi đèn sách, bút lông, đề thi căng thẳng.",
+      "midjourney_prompt": "medium shot in an ancient imperial examination hall, a young scholar writing with a brush under warm lantern light, rows of exam cubicles behind, focused tense atmosphere, donghua 3D, Unreal Engine 5 --ar 9:16 --stylize 750 --no western cartoon, pixar, modern clothes, deformed hands, watermark",
+      "midjourney_cref": "",
+      "seedance_prompt": "medium shot in an imperial examination hall, a scholar writing with a brush under lantern light, gentle camera push-in, focused tense atmosphere, 3s",
+      "keyframe_file": "keyframes/shot_05.png", "clip_file": "clips/shot_05.mp4",
+      "narration_zh": "另有一人，宁入考场，十年寒窗。", "subtitle_vi": "Lại có kẻ, thà vào trường thi, mười năm đèn sách.",
+      "text_overlay": "⚖️ Thi Trạng Nguyên", "sfx": "bút lông + chuông trường thi", "status": "pending"
+    },
+    {
+      "id": 6, "beat": "THEREFORE", "duration_sec": 3, "camera": "Low-angle crane",
+      "description_vi": "Đỗ Trạng Nguyên — áo gấm đỏ, mũ cánh chuồn, cưỡi ngựa vinh quy, hoa rơi.",
+      "midjourney_prompt": "low-angle crane shot, a top-scholar in crimson-gold brocade robe and winged official cap riding a horse through a cheering ancient street, petals raining, triumphant golden light, donghua 3D, Unreal Engine 5 --ar 9:16 --stylize 750 --no western cartoon, pixar, modern clothes, deformed hands, watermark",
+      "midjourney_cref": "",
+      "seedance_prompt": "low-angle crane shot, the new top-scholar in brocade robe rides a horse through a cheering street, petals raining, triumphant golden light, 3s",
+      "keyframe_file": "keyframes/shot_06.png", "clip_file": "clips/shot_06.mp4",
+      "narration_zh": "一举高中，状元及第，锦衣还乡！", "subtitle_vi": "Một bước cao trung — Trạng Nguyên cập đệ, áo gấm hồi hương!",
+      "text_overlay": "🏆", "sfx": "trống reo mừng + đám đông hoan hô", "status": "pending"
+    },
+    {
+      "id": 7, "beat": "BUT", "duration_sec": 3, "camera": "Dutch angle",
+      "description_vi": "Thăng đường xử án, ác quỷ mờ ảo hiện quấy phá, hút linh khí.",
+      "midjourney_prompt": "dutch-angle shot in an ancient court hall, amorphous dark ghostly figures emerging from the shadows around a seated official, draining wisps of cyan spirit energy, eerie unsettling, donghua 3D, Unreal Engine 5 --ar 9:16 --stylize 750 --no western cartoon, pixar, modern clothes, deformed hands, watermark",
+      "midjourney_cref": "",
+      "seedance_prompt": "dutch-angle in a court hall, amorphous dark ghost figures emerge swirling around the seated official, draining cyan spirit energy wisps, eerie, 3s",
+      "keyframe_file": "keyframes/shot_07.png", "clip_file": "clips/shot_07.mp4",
+      "narration_zh": "然而升堂断案，恶鬼来扰，灵气尽削。", "subtitle_vi": "Nhưng khi thăng đường xử án — ác quỷ đến quấy, linh khí bị trừ sạch.",
+      "text_overlay": "👻 -Linh Khí", "sfx": "gió ma rít + cười quỷ + mõ đồng", "status": "pending"
+    },
+    {
+      "id": 8, "beat": "REVEAL bot", "duration_sec": 3, "camera": "Static (UI lock)",
+      "description_vi": "Ngọc giản hiện 2 lựa chọn: 🦊 Nhận lời Yêu Hậu / ⚖️ Thi Trạng Nguyên.",
+      "midjourney_prompt": "static locked shot, a floating green jade slip casting a holographic screen split into two glowing options — a red fox sigil and a gold scale sigil — glowing golden calligraphic text, cyan scanlines, sci-fi xianxia fusion, shallow depth of field, donghua 3D --ar 9:16 --stylize 750 --no western cartoon, pixar, modern clothes, deformed hands, watermark",
+      "midjourney_cref": "",
+      "seedance_prompt": "static locked shot, the jade slip's holographic screen splits into two glowing options (red fox sigil / gold scale sigil), gold text shimmers, cyan scan line sweeps, background out of focus, 3s",
+      "keyframe_file": "keyframes/shot_08.png", "clip_file": "clips/shot_08.mp4",
+      "narration_zh": "两条仕途，皆有代价。神机在手，由你定夺。", "subtitle_vi": "Hai con đường làm quan, đều có cái giá. Thần Cơ tại thủ — do ngươi định đoạt.",
+      "text_overlay": "🦊 vs ⚖️", "sfx": "giao diện cổ-công nghệ (crystal pluck) + ding", "status": "pending"
+    },
+    {
+      "id": 9, "beat": "PAYOFF+CTA+LOOP", "duration_sec": 6, "camera": "POV / arc → end-card",
+      "description_vi": "POV đứng giữa 2 đường (Yêu Hậu hồng-tím / áo gấm + quỷ); ấn ký logo S bừng sáng; end-card; loop về sương hồng.",
+      "midjourney_prompt": "first-person POV standing between two glowing paths — left a seductive demon empress in red-purple, right brocade glory with faint lurking ghosts — an ornate golden diamond-gear crest with letter 'S' flaring in the center, radiant light rays, donghua 3D, cinematic, Unreal Engine 5 --ar 9:16 --stylize 750 --no western cartoon, pixar, modern clothes, deformed hands, watermark",
+      "midjourney_cref": "",
+      "seedance_prompt": "first-person POV between two glowing paths (left demon empress red-purple, right brocade glory with lurking ghosts), a golden S-emblem crest flares between them, then camera pulls back into the pink mist of the opening for a seamless loop, 6s",
+      "keyframe_file": "keyframes/shot_09.png", "clip_file": "clips/shot_09.mp4",
+      "narration_zh": "你，会如何抉择？超级系统，宦海沉浮，等你。", "subtitle_vi": "Ngươi, sẽ chọn thế nào? Hệ Thống Siêu Cấp — quan hải nổi chìm, đợi ngươi.",
+      "text_overlay": "Gõ !quanphu · chọn đường 🦊/⚖️ · link ở bio", "sfx": "emblem flare (impact + sparkle) + choose ding; nhạc fade ra nhị hồ u sầu", "status": "pending"
+    }
+  ],
+  "audio": {
+    "voiceover_engine": "CosyVoice 2",
+    "voiceover_voice": "giọng nam trầm hùng donghua (cổ ngữ, ngắt nhịp uy lực)",
+    "music_track": "",
+    "music_mood": "xianxia drama: guzheng + erhu + sáo tà mị, nhịp vừa (mysterious ~100-115 BPM), cao trào nhẹ ở shot 6 (vinh quy) & shot 8-9 (lựa chọn); outro nhị hồ u sầu",
+    "music_structure": "Intro huyền bí (1-4) → cám dỗ/ràng buộc tăng tension (2-4) → tương phản chính đạo (5-6 sáng) → trầm tối (7) → silence beat trước shot 8 → choice climax (8-9)",
+    "mix_note": "Sidechain duck nhạc dưới VO (thr -24dB, ratio 4:1); VO peak -2dBFS HPF 80Hz; kinetic subtitle (>70% tắt tiếng); -9 LUFS; giọng Yêu Hậu shot 2 dùng reverb + pitch nữ mê hoặc"
+  },
+  "assembly": {
+    "editor": "",
+    "subtitle_style": "Kinetic — chữ thư pháp vàng phóng to theo nhịp VO + chữ tượng thanh khớp SFX (⛓️/👻)",
+    "end_card": "Logo emblem S vàng xoay + tia sáng · 'Hệ Thống Siêu Cấp' · #hethongsieucap",
+    "cta_text": "Gõ !quanphu chọn con đường làm quan — link mời ở bio (first-comment ghim)",
+    "loop_note": "shot 9 kết bằng sương hồng-tím khớp hệt shot 1 → Satisfying Loop",
+    "comment_bait": "Ngươi chọn ⚖️ thi Trạng Nguyên (bị quỷ quấy) hay 🦊 bán mình Yêu Hậu (bị xích)? Comment!",
+    "platform_push": "Caption + first-comment + hashtag theo push_guide (#hethongsieucap + niche/broad)"
+  }
+}

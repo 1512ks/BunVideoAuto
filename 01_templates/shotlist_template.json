@@ -1,0 +1,63 @@
+{
+  "video_id": "video_XXX",
+  "meta": {
+    "usp": "",
+    "core_message": "",
+    "total_duration_sec": 30,
+    "aspect_ratio": "9:16",
+    "style_sref": "",
+    "narration_lang": "zh-CN",
+    "subtitle_lang": "vi"
+  },
+  "characters_used": [
+    { "name": "", "cref_url": "", "cw": 100 }
+  ],
+  "shots": [
+    {
+      "id": 1,
+      "beat": "HOOK",
+      "duration_sec": 3,
+      "camera": "WIDE",
+      "description_vi": "Mô tả cảnh bằng tiếng Việt cho người duyệt",
+      "midjourney_prompt": "epic wide establishing shot, floating celestial palace above sea of clouds, jade green and gold palette, volumetric god rays, cinematic donghua 3D --ar 9:16 --stylize 250",
+      "midjourney_cref": "",
+      "seedance_prompt": "slow aerial dolly forward revealing the celestial palace, floating spirit particles, majestic, 3s",
+      "keyframe_file": "keyframes/shot_01.png",
+      "clip_file": "clips/shot_01.mp4",
+      "narration_zh": "",
+      "subtitle_vi": "",
+      "text_overlay": "",
+      "sfx": "",
+      "status": "pending"
+    },
+    {
+      "id": 2,
+      "beat": "SETUP",
+      "duration_sec": 4,
+      "camera": "CLOSE",
+      "description_vi": "",
+      "midjourney_prompt": "extreme close-up, young male cultivator determined eyes, shallow depth of field, donghua 3D --ar 9:16 --cref <URL> --cw 100",
+      "midjourney_cref": "",
+      "seedance_prompt": "slow push-in close-up, subtle breathing, wind in hair, 4s",
+      "keyframe_file": "keyframes/shot_02.png",
+      "clip_file": "clips/shot_02.mp4",
+      "narration_zh": "",
+      "subtitle_vi": "",
+      "text_overlay": "",
+      "sfx": "",
+      "status": "pending"
+    }
+  ],
+  "audio": {
+    "voiceover_engine": "TTS",
+    "voiceover_voice": "",
+    "music_track": "",
+    "music_mood": "epic orchestral + guzheng, xianxia"
+  },
+  "assembly": {
+    "editor": "",
+    "subtitle_style": "",
+    "end_card": "logo + bot_name + hashtag",
+    "cta_text": ""
+  }
+}

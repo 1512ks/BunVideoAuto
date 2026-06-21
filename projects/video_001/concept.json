@@ -1,0 +1,37 @@
+{
+  "_agent": "IDEATOR",
+  "_input": "product_brief.md (USP #1 Chiến Tranh Phe) + storytelling_guide.md",
+  "concepts": [
+    {
+      "id": 1,
+      "title": "Vận Mệnh Trong Tay Ngươi",
+      "usp": "Chiến Tranh Phe",
+      "hook_idea": "Mặt Trời Hệ Thống khổng lồ trên trời nứt làm đôi (vàng vs hắc hóa), ranh giới rung lên sắp đổ về phe Đối Địch.",
+      "logline": "Cả thế giới chia 2 phe kéo co một mặt trời; mỗi hành động của người chơi xoay chuyển thắng bại — chọn phe trước khi quá muộn.",
+      "why_viral": "Visual mặt trời hắc hóa cực đắt (shock hook); stakes toàn server + comment-bait chọn phe (☀️ vs 🌑) → tranh luận mạnh.",
+      "estimated_shots": 9,
+      "difficulty": "medium"
+    },
+    {
+      "id": 2,
+      "title": "Hắc Hóa",
+      "usp": "Chiến Tranh Phe (góc Đối Địch)",
+      "hook_idea": "POV một ma tu phe Đối Địch dồn sát khí nuốt dần ánh sáng mặt trời.",
+      "logline": "Theo chân phe Đối Địch trên đà thắng, hắc hóa mặt trời tới giọt sáng cuối — phe Truyền Thống có kịp lật ngược?",
+      "why_viral": "Tâm lý phản diện/ma đạo hấp dẫn; cliffhanger ai thắng.",
+      "estimated_shots": 8,
+      "difficulty": "medium"
+    },
+    {
+      "id": 3,
+      "title": "Một Niệm Xoay Càn Khôn",
+      "usp": "Chiến Tranh Phe (high-stakes)",
+      "hook_idea": "Thanh kéo co còn 1% — một cú phi thăng (+25) quyết định cả mùa.",
+      "logline": "Khoảnh khắc sinh tử: một tu sĩ phi thăng đúng giây cuối, dồn cột sáng vàng lật ngược cục diện.",
+      "why_viral": "Cảm giác 'một đòn quyết định' thoả mãn; dễ làm loop.",
+      "estimated_shots": 8,
+      "difficulty": "low"
+    }
+  ],
+  "recommendation": "Concept 1 — 'Vận Mệnh Trong Tay Ngươi'. Mạnh nhất về visual (mặt trời hắc hóa), khớp motif logo, stakes toàn server + comment-bait chọn phe. → Dùng cho demo này."
+}

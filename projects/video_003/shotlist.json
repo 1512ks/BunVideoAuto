@@ -1,0 +1,132 @@
+{
+  "_agent": "DIRECTOR / Prompt-er",
+  "_note": "video_003 Cửu Phái. KHÔNG dùng SREF/profile cố định; cref nhân vật chưa set → token mô tả, gen turnaround nếu muốn tái dùng.",
+  "video_id": "video_003",
+  "meta": {
+    "usp": "Cửu Phái (chọn phái)",
+    "core_message": "Chín phái chín con đường — chọn đúng nghịch thiên, chọn sai phí cả đời tu.",
+    "total_duration_sec": 30,
+    "aspect_ratio": "9:16",
+    "style_sref": "",
+    "stylize": 750,
+    "narration_lang": "zh-CN",
+    "subtitle_lang": "vi",
+    "hook_type": "Bold Statement + Relatable Pain",
+    "emotion": "Tranh luận + sợ build hỏng (Rule of Three)"
+  },
+  "characters_used": [
+    { "name": "Tán Tu / Nam chính", "token": "young male cultivator in plain rough grey hemp robes, long black hair, plain look", "cref_url": "", "cw": 50, "note": "tái dùng cref nam chính, cw 50 để đổi sang áo vải thô" },
+    { "name": "Kiếm tu Thái Hư (chính)", "token": "sword cultivator in white-gold silk hanfu, jade crown, resolute eyes", "cref_url": "", "cw": 100 },
+    { "name": "Beast-tamer Sơn Hải (trung lập)", "token": "beast-tamer cultivator in green-brown robes beside a glowing spirit beast", "cref_url": "", "cw": 100, "note": "nhân vật mới — gen turnaround nếu tái dùng" },
+    { "name": "Ma tu U Minh (tà)", "token": "dark demonic cultivator in black-purple robes, sinister smile, purple-black aura", "cref_url": "", "cw": 100, "note": "nhân vật mới" }
+  ],
+  "shots": [
+    {
+      "id": 1, "beat": "HOOK", "duration_sec": 3, "camera": "Low-angle push-in",
+      "description_vi": "Tán Tu áo vải thô lạc lõng giữa quảng trường tông môn; chữ 'ĐỪNG CHỌN ĐẠI' lóe.",
+      "midjourney_prompt": "low-angle shot, a lone cultivator in plain rough grey hemp robes standing isolated in a grand ancient sect courtyard, other glowing brocade-robed disciples blurred around, dejected mood, cinematic donghua 3D, Unreal Engine 5, volumetric light --ar 9:16 --stylize 750 --no western cartoon, pixar, modern clothes, deformed hands, watermark",
+      "midjourney_cref": "",
+      "seedance_prompt": "low-angle slow push-in toward a lone plain-robed cultivator in a grand sect courtyard, blurred disciples drift past, dramatic isolating reveal, 3s",
+      "keyframe_file": "keyframes/shot_01.png", "clip_file": "clips/shot_01.mp4",
+      "narration_zh": "别乱选门派——选错，废一世修行！", "subtitle_vi": "Đừng chọn đại môn phái — chọn sai, phí cả đời tu!",
+      "text_overlay": "⚠️ ĐỪNG CHỌN ĐẠI", "sfx": "trống nhấn + record-scratch", "status": "pending"
+    },
+    {
+      "id": 2, "beat": "SETUP+BUT", "duration_sec": 3, "camera": "MS handheld nhẹ",
+      "description_vi": "Tán Tu bị đệ tử áo gấm hào quang chen lấn, thở dài.",
+      "midjourney_prompt": "medium shot, a plain grey-robed cultivator shoved aside by brocade-robed disciples with golden auras, he sighs dejectedly, donghua 3D, Unreal Engine 5 --ar 9:16 --stylize 750 --no western cartoon, pixar, modern clothes, deformed hands, watermark",
+      "midjourney_cref": "",
+      "seedance_prompt": "medium shot, glowing-robed disciples brush past shoving the plain cultivator aside, he lowers his head and sighs, slight handheld sway, 3s",
+      "keyframe_file": "keyframes/shot_02.png", "clip_file": "clips/shot_02.mp4",
+      "narration_zh": "散修无依，无派无加持，人人可欺。", "subtitle_vi": "Tán Tu vô y — không phái, không buff, ai cũng bắt nạt.",
+      "text_overlay": "😮‍💨 Tán Tu (mặc định)", "sfx": "đám đông + thở dài", "status": "pending"
+    },
+    {
+      "id": 3, "beat": "BUT/reveal", "duration_sec": 3, "camera": "Wide crane",
+      "description_vi": "Đại điện Cửu Phái mở ra — 9 emblem (vàng chính / lam trung lập / đỏ tà) quanh trận đồ.",
+      "midjourney_prompt": "sweeping wide crane shot, a grand ancient sect hall with nine glowing sect emblems arranged around a luminous formation, grouped gold (orthodox), blue (neutral), red (demonic), majestic, donghua 3D, Unreal Engine 5, volumetric light --ar 9:16 --stylize 750 --no western cartoon, pixar, modern clothes, deformed hands, watermark",
+      "midjourney_cref": "",
+      "seedance_prompt": "crane up revealing a grand hall with nine glowing sect emblems orbiting a luminous formation, energy rising, majestic reveal, 3s",
+      "keyframe_file": "keyframes/shot_03.png", "clip_file": "clips/shot_03.mp4",
+      "narration_zh": "但九大门派，各有神通。", "subtitle_vi": "NHƯNG Cửu đại môn phái — mỗi phái một thần thông.",
+      "text_overlay": "九 CỬU PHÁI", "sfx": "chuông tiên môn + năng lượng trào", "status": "pending"
+    },
+    {
+      "id": 4, "beat": "THEREFORE #1 Chính", "duration_sec": 3, "camera": "FS push-in",
+      "description_vi": "⚔️ Thái Hư — kiếm tu đột phá, sét đánh nhưng hào quang vàng đỡ lại.",
+      "midjourney_prompt": "full shot, a sword cultivator in white-gold silk hanfu breaking through as lightning strikes but a glowing golden shield auto-deflects it, robes blasting, glowing forehead sigil, donghua 3D, Unreal Engine 5 --ar 9:16 --stylize 750 --no western cartoon, pixar, modern clothes, deformed hands, watermark",
+      "midjourney_cref": "",
+      "seedance_prompt": "full shot push-in, the sword cultivator breaks through as a lightning bolt strikes and a golden hexagonal shield flares to deflect it, robes and hair blasting, 3s",
+      "keyframe_file": "keyframes/shot_04.png", "clip_file": "clips/shot_04.mp4",
+      "narration_zh": "太虚流云阁——突破难失，败则自救。", "subtitle_vi": "Thái Hư Lưu Vân Các — đột phá khó trượt, thất bại tự cứu.",
+      "text_overlay": "⚔️ thaihu · +10% EXP", "sfx": "sét + đỡ chắn (shield)", "status": "pending"
+    },
+    {
+      "id": 5, "beat": "THEREFORE #2 Trung lập", "duration_sec": 3, "camera": "MS",
+      "description_vi": "🐾 Sơn Hải — nhân vật bên linh thú; thú ngủ tỏa hạt Linh Khí xanh vào chủ.",
+      "midjourney_prompt": "medium shot, a beast-tamer cultivator in green-brown robes beside a glowing spirit beast, the sleeping beast emits cyan spirit particles flowing into the owner, cozy magical mood, donghua 3D, Unreal Engine 5 --ar 9:16 --stylize 750 --no western cartoon, pixar, modern clothes, deformed hands, watermark",
+      "midjourney_cref": "",
+      "seedance_prompt": "medium shot, the spirit beast dozes and breathes as cyan spirit particles drift upward into the tamer, gentle camera push-in, cozy magical, 3s",
+      "keyframe_file": "keyframes/shot_05.png", "clip_file": "clips/shot_05.mp4",
+      "narration_zh": "山海万妖窟——灵宠加成，沉睡亦生灵气。", "subtitle_vi": "Sơn Hải Vạn Yêu Quật — pet tăng chỉ số, ngủ vẫn sinh Linh Khí.",
+      "text_overlay": "🐾 yeutoc · pet +15%", "sfx": "tiếng thú khẽ + linh khí lấp lánh", "status": "pending"
+    },
+    {
+      "id": 6, "beat": "THEREFORE #3 Tà", "duration_sec": 3, "camera": "Low-angle 180 arc",
+      "description_vi": "💀 U Minh — ma tu thắng PvP, hút Linh Khí từ đối thủ gục ngã.",
+      "midjourney_prompt": "low-angle shot, a dark demonic cultivator in black-purple robes drawing a stream of cyan spirit energy from a fallen opponent, purple-black aura, sinister smile, donghua 3D, Unreal Engine 5 --ar 9:16 --stylize 750 --no western cartoon, pixar, modern clothes, deformed hands, watermark",
+      "midjourney_cref": "",
+      "seedance_prompt": "low-angle 180-degree arc around the demonic cultivator as he draws a glowing cyan energy stream from a fallen opponent, purple-black aura swirling, sinister, 3s",
+      "keyframe_file": "keyframes/shot_06.png", "clip_file": "clips/shot_06.mp4",
+      "narration_zh": "幽冥黄泉殿——胜战夺敌灵气，猎人之道。", "subtitle_vi": "U Minh Hoàng Tuyền Điện — thắng trận đoạt Linh Khí địch, đạo kẻ săn người.",
+      "text_overlay": "💀 uminh · hút Linh Khí PvP", "sfx": "hút năng lượng (drain) + cười tà", "status": "pending"
+    },
+    {
+      "id": 7, "beat": "BUT/contrast", "duration_sec": 3, "camera": "Split / whip-pan",
+      "description_vi": "Tương phản: trái chọn đúng phái bay lên rực rỡ, phải Tán Tu lẹt đẹt.",
+      "midjourney_prompt": "split contrast composition, left a glorious cultivator ascending in golden light, right a plain grey-robed cultivator struggling on the ground, sharp contrast, motion blur, donghua 3D, Unreal Engine 5 --ar 9:16 --stylize 750 --no western cartoon, pixar, modern clothes, deformed hands, watermark",
+      "midjourney_cref": "",
+      "seedance_prompt": "fast whip-pan between a glorious cultivator ascending in light and a plain-robed cultivator struggling below, heavy motion blur, sharp contrast, 3s",
+      "keyframe_file": "keyframes/shot_07.png", "clip_file": "clips/shot_07.mp4",
+      "narration_zh": "九派九道——选对逆天，选错废修。", "subtitle_vi": "Chín phái chín con đường — chọn đúng nghịch thiên, chọn sai phí tu.",
+      "text_overlay": "✅ vs ❌", "sfx": "whoosh + tương phản", "status": "pending"
+    },
+    {
+      "id": 8, "beat": "REVEAL bot", "duration_sec": 3, "camera": "Static (UI lock)",
+      "description_vi": "Ngọc giản hiện menu Cửu Phái 3 nhóm: Chính · Trung Lập · Tà; con trỏ lướt.",
+      "midjourney_prompt": "static locked shot, a floating green jade slip casting a holographic screen listing nine sects in three groups (Orthodox / Neutral / Demonic) with glowing gold calligraphic text, a cursor highlight, cyan scanlines, shallow depth of field, donghua 3D --ar 9:16 --stylize 750 --no western cartoon, pixar, modern clothes, deformed hands, watermark",
+      "midjourney_cref": "",
+      "seedance_prompt": "static locked shot, the jade slip's holographic sect menu glows, a cursor highlight glides down the three sect groups, cyan scan line sweeps, background out of focus, 3s",
+      "keyframe_file": "keyframes/shot_08.png", "clip_file": "clips/shot_08.mp4",
+      "narration_zh": "神机在手，门派任你选。", "subtitle_vi": "Thần Cơ tại thủ — môn phái tùy ngươi chọn.",
+      "text_overlay": "Chính · Trung Lập · Tà", "sfx": "giao diện cổ-công nghệ + ding chọn", "status": "pending"
+    },
+    {
+      "id": 9, "beat": "PAYOFF+CTA+LOOP", "duration_sec": 6, "camera": "POV / arc → end-card",
+      "description_vi": "POV chọn 1 emblem phái → hào quang phái bao lấy người; ấn ký logo S; end-card; loop về Tán Tu.",
+      "midjourney_prompt": "first-person POV reaching out to select a glowing sect emblem, the sect's colored aura wrapping around the viewer, an ornate golden diamond-gear crest with letter 'S' flaring with radiant light rays, donghua 3D, cinematic, Unreal Engine 5 --ar 9:16 --stylize 750 --no western cartoon, pixar, modern clothes, deformed hands, watermark",
+      "midjourney_cref": "",
+      "seedance_prompt": "first-person POV reaching to select a glowing sect emblem, its aura wraps around the viewer, a golden S-emblem crest flares, then camera pulls back to the lone Tán Tu in the courtyard matching the opening for a seamless loop, 6s",
+      "keyframe_file": "keyframes/shot_09.png", "clip_file": "clips/shot_09.mp4",
+      "narration_zh": "你，属于哪一派？超级系统，免费入派。", "subtitle_vi": "Ngươi, thuộc về phái nào? Hệ Thống Siêu Cấp — gia nhập MIỄN PHÍ.",
+      "text_overlay": "Gõ !monphai · MIỄN PHÍ · link ở bio", "sfx": "emblem flare (impact + sparkle) + choose ding; nhạc chốt mạnh rồi fade", "status": "pending"
+    }
+  ],
+  "audio": {
+    "voiceover_engine": "CosyVoice 2",
+    "voiceover_voice": "giọng nam trầm hùng donghua (cổ ngữ, ngắt nhịp uy lực)",
+    "music_track": "",
+    "music_mood": "xianxia hybrid energetic list-style: pipa + trống trận + 808 nhẹ, ~120-130 BPM, mỗi shot phái (4/5/6) một cú nhấn (punch), build tới CTA shot 9",
+    "music_structure": "Hook nhấn (1-2) → reveal (3) → 3 punch theo Rule of Three (4-6) → contrast (7) → choice/CTA (8-9)",
+    "mix_note": "Sidechain duck nhạc dưới VO (thr -24dB, ratio 4:1); VO peak -2dBFS HPF 80Hz; kinetic subtitle (>70% tắt tiếng); -9 LUFS; punch SFX khớp mỗi tên phái xuất hiện"
+  },
+  "assembly": {
+    "editor": "",
+    "subtitle_style": "Kinetic — chữ thư pháp vàng phóng theo nhịp VO; tên+key phái (thaihu/yeutoc/uminh) hiện dạng tag khi nhắc",
+    "end_card": "Logo emblem S vàng xoay + tia sáng · 'Hệ Thống Siêu Cấp' · #hethongsieucap",
+    "cta_text": "Gõ !monphai chọn phái MIỄN PHÍ — link mời ở bio (first-comment ghim)",
+    "loop_note": "shot 9 kết bằng Tán Tu cô độc khớp hệt shot 1 → Satisfying Loop",
+    "comment_bait": "Ngươi hợp phái nào? ⚔️ Chính / 🐾 Trung lập / 💀 Tà — comment phái của ngươi!",
+    "platform_push": "Caption + first-comment + hashtag theo push_guide (#hethongsieucap + niche/broad)"
+  }
+}
