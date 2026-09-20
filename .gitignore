@@ -8,3 +8,19 @@
 Thumbs.db
 Desktop.ini
 .DS_Store
+
+# Secrets
+.env*
+*.env
+
+# Archives / heavy deps
+*.zip
+*.rar
+node_modules/
+
+# Separate repo (has its own .git)
+Honthienlang/Honthienlang/
+
+# Ban nhap video nen - chi giu bg_loop.mp4 dang dung
+Honthienlang/thattuyetbang/assets/video/bg_loop_slow.mp4
+Honthienlang/thattuyetbang/assets/video/bg_loop_v1.mp4

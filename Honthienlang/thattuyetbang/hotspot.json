@@ -1,0 +1,182 @@
+﻿{
+    "_note":  "CAP NHAT: anchor.x do TU DONG tu frame video that (phan tich do toi theo cot, dai y 52-80%), khong con uoc luong bang mat. banner.x = anchor.x - w/2.",
+    "_mode":  "banner-click: \u0027banner\u0027 = the DOM co the bam (dung lam vi tri tuyet doi cho thanh co). \u0027anchor\u0027 = tam dom sang roi len nhan vat (spotlight CSS). \u0027box\u0027 = chi de tham khao / hitbox phu, KHONG can PNG cutout.",
+    "source":  {
+                   "width":  1684,
+                   "height":  952,
+                   "aspect":  "1684/952"
+               },
+    "sects":  [
+                  {
+                      "id":  "toai_mong",
+                      "name":  "Toái Mộng",
+                      "color":  "#7B6BC4",
+                      "glowColor":  "#9B8BE8",
+                      "banner":  {
+                                     "x":  8.7,
+                                     "y":  36.0,
+                                     "w":  4.8,
+                                     "h":  13.0
+                                 },
+                      "box":  {
+                                  "x":  5.3,
+                                  "y":  50.4,
+                                  "w":  11.0,
+                                  "h":  33.6
+                              },
+                      "anchor":  {
+                                     "x":  11.1,
+                                     "y":  67.0
+                                 }
+                  },
+                  {
+                      "id":  "than_tuong",
+                      "name":  "Thần Tương",
+                      "color":  "#2E6FA8",
+                      "glowColor":  "#5FC8F5",
+                      "banner":  {
+                                     "x":  19.5,
+                                     "y":  32.4,
+                                     "w":  4.8,
+                                     "h":  12.6
+                                 },
+                      "box":  {
+                                  "x":  17.2,
+                                  "y":  46.2,
+                                  "w":  10.1,
+                                  "h":  36.8
+                              },
+                      "anchor":  {
+                                     "x":  21.9,
+                                     "y":  64.6
+                                 }
+                  },
+                  {
+                      "id":  "cuu_linh",
+                      "name":  "Cửu Linh",
+                      "color":  "#6A3FA0",
+                      "glowColor":  "#B96BE8",
+                      "banner":  {
+                                     "x":  33.0,
+                                     "y":  35.5,
+                                     "w":  4.8,
+                                     "h":  12.6
+                                 },
+                      "box":  {
+                                  "x":  30.9,
+                                  "y":  50.4,
+                                  "w":  10.7,
+                                  "h":  33.6
+                              },
+                      "anchor":  {
+                                     "x":  35.4,
+                                     "y":  67.2
+                                 }
+                  },
+                  {
+                      "id":  "huyet_ha",
+                      "name":  "Huyết Hà",
+                      "color":  "#A01F28",
+                      "glowColor":  "#FF4A55",
+                      "banner":  {
+                                     "x":  45.9,
+                                     "y":  28.0,
+                                     "w":  5.2,
+                                     "h":  13.4
+                                 },
+                      "box":  {
+                                  "x":  43.9,
+                                  "y":  44.1,
+                                  "w":  13.1,
+                                  "h":  43.1
+                              },
+                      "anchor":  {
+                                     "x":  48.5,
+                                     "y":  65.7
+                                 },
+                      "center":  true
+                  },
+                  {
+                      "id":  "to_van",
+                      "name":  "Tố Vẫn",
+                      "color":  "#1F7A5A",
+                      "glowColor":  "#4FE8A8",
+                      "banner":  {
+                                     "x":  59.8,
+                                     "y":  35.0,
+                                     "w":  4.8,
+                                     "h":  12.6
+                                 },
+                      "box":  {
+                                  "x":  58.5,
+                                  "y":  52.5,
+                                  "w":  9.2,
+                                  "h":  31.5
+                              },
+                      "anchor":  {
+                                     "x":  62.2,
+                                     "y":  68.3
+                                 }
+                  },
+                  {
+                      "id":  "long_ngam",
+                      "name":  "Long Ngâm",
+                      "color":  "#2B5FA8",
+                      "glowColor":  "#6FB0FF",
+                      "banner":  {
+                                     "x":  71.9,
+                                     "y":  35.0,
+                                     "w":  4.8,
+                                     "h":  12.6
+                                 },
+                      "box":  {
+                                  "x":  70.1,
+                                  "y":  48.3,
+                                  "w":  12.4,
+                                  "h":  34.7
+                              },
+                      "anchor":  {
+                                     "x":  74.3,
+                                     "y":  65.7
+                                 }
+                  },
+                  {
+                      "id":  "thiet_y",
+                      "name":  "Thiết Y",
+                      "color":  "#8A6A22",
+                      "glowColor":  "#E8C25F",
+                      "banner":  {
+                                     "x":  85.6,
+                                     "y":  35.0,
+                                     "w":  4.8,
+                                     "h":  12.6
+                                 },
+                      "box":  {
+                                  "x":  84.3,
+                                  "y":  50.4,
+                                  "w":  8.9,
+                                  "h":  31.5
+                              },
+                      "anchor":  {
+                                     "x":  88,
+                                     "y":  66.2
+                                 }
+                  }
+              ],
+    "safeArea":  {
+                     "_note":  "Voi object-fit:cover, vung bi crop theo ty le man hinh. Da kiem: moi hotspot deu nam trong vung an toan.",
+                     "desktop_16_9":  {
+                                          "cropTop":  0,
+                                          "cropBottom":  0
+                                      },
+                     "phone_landscape_19_5_9":  {
+                                                    "cropTop":  9.2,
+                                                    "cropBottom":  9.2
+                                                },
+                     "ultrawide_21_9":  {
+                                            "cropTop":  12.0,
+                                            "cropBottom":  12.0
+                                        },
+                     "verdict":  "y thap nhat = 28.0% (co Huyet Ha), y cao nhat = 87.2% (chan ngua Huyet Ha) -\u003e an toan den 21:9"
+                 }
+}

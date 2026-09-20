@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><title>VNI-Ongdo charmap</title>
+<style>
+@font-face{font-family:VNI;src:url('assets/fonts/VNI-OngdoHL.ttf');}
+body{background:#fff;color:#111;font:12px system-ui;margin:0;padding:14px}
+h3{margin:14px 0 8px;font-size:13px;color:#a00}
+.g{display:grid;grid-template-columns:repeat(9,1fr);gap:8px}
+.c{border:2px solid #bbb;border-radius:5px;text-align:center;padding:6px 0 2px}
+.c b{display:block;font-family:VNI;font-size:64px;font-weight:400;line-height:1.15;color:#000}
+.c i{font-style:normal;font-size:18px;color:#a00;font-weight:700}
+h3{font-size:22px}
+</style></head><body>
+<h3>A · DẤU (rộng 0) — hiển thị: chữ "o" + dấu, rồi chữ "a" + dấu</h3>
+<div class="g" id="m"></div>
+<h3>B · CHỮ ĐỦ RỘNG trong dải 0xB7–0xFF</h3>
+<div class="g" id="l"></div>
+<script>
+const MARKS=[0xC0,0xC1,0xC2,0xC3,0xC4,0xC5,0xC8,0xC9,0xCA,0xCB,0xCF,0xD5,0xD8,0xD9,0xDA,0xDB,0xDC,
+             0xE0,0xE1,0xE2,0xE3,0xE4,0xE5,0xE8,0xE9,0xEA,0xEB,0xEF,0xF5,0xF8,0xF9,0xFA,0xFB,0xFC];
+const RANGES=[[0xB7,0xB8],[0xC0,0xC6],[0xC8,0xCF],[0xD1,0xD6],[0xD8,0xDC],[0xE0,0xE6],[0xE8,0xEF],[0xF1,0xF6],[0xF8,0xFC],[0xFF,0xFF]];
+const hx=c=>'0x'+c.toString(16).toUpperCase();
+const cell=(txt,lab)=>`<div class="c"><b>${txt}</b><i>${lab}</i></div>`;
+m.innerHTML = MARKS.map(c=>cell('o'+String.fromCharCode(c)+' a'+String.fromCharCode(c), hx(c))).join('');
+let out='';
+RANGES.forEach(([s,e])=>{ for(let c=s;c<=e;c++){ if(MARKS.includes(c)) continue; out+=cell(String.fromCharCode(c), hx(c)); } });
+l.innerHTML=out;
+</script></body></html>

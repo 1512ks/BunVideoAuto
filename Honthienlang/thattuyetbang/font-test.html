@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Thất Tuyệt Bảng — Kiểm tra font tiếng Việt</title>
+<style>
+  :root{ --bg:#0b0f16; --fg:#e6edf3; --mut:#8b949e; --line:#2a3340; --ok:#4FE8A8; --bad:#FF4A55; --acc:#E8C25F; }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.6 system-ui,Segoe UI,sans-serif}
+  header{display:flex;gap:12px;align-items:center;padding:12px 20px;border-bottom:1px solid var(--line);flex-wrap:wrap;position:sticky;top:0;background:var(--bg);z-index:9}
+  h1{font-size:15px;margin:0;color:var(--acc);letter-spacing:.5px}
+  label.btn{background:#1b222c;border:1px solid var(--line);color:var(--fg);padding:7px 14px;border-radius:6px;cursor:pointer}
+  label.btn:hover{border-color:var(--acc)}
+  input[type=file]{display:none}
+  .hint{color:var(--mut);font-size:12px}
+  main{padding:20px;max-width:1100px}
+  section{border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin-bottom:18px;background:#0e1420}
+  h2{font-size:12px;margin:0 0 14px;color:var(--mut);text-transform:uppercase;letter-spacing:1.2px;font-weight:600}
+  .tf{font-family:'TestFont',serif}
+  .names{display:flex;flex-wrap:wrap;gap:10px 28px}
+  .names span{font-size:44px;line-height:1.5}
+  .banner-row{display:flex;gap:18px;flex-wrap:wrap}
+  .flag{width:104px;padding:16px 8px 26px;text-align:center;border-radius:6px 6px 0 0;
+        background:linear-gradient(180deg,#1a2030,#0e1422);
+        clip-path:polygon(0 0,100% 0,100% 88%,50% 100%,0 88%)}
+  .glyphs{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:8px}
+  .g{border:1px solid var(--line);border-radius:6px;text-align:center;padding:6px 2px 4px}
+  .g b{display:block;font-size:32px;font-weight:400;line-height:1.3}
+  .g i{font-size:9px;font-style:normal;color:var(--mut)}
+  .g.bad{border-color:var(--bad);background:#2a1114}
+  .g.bad i{color:var(--bad)}
+  .verdict{padding:12px 16px;border-radius:8px;font-size:15px;font-weight:600;margin-bottom:18px}
+  .verdict.ok{background:#0f2a20;color:var(--ok);border:1px solid #1e5c45}
+  .verdict.bad{background:#2a1114;color:var(--bad);border:1px solid #6b2229}
+  .sizes div{border-bottom:1px dashed var(--line);padding:8px 0}
+  .sizes small{color:var(--mut);font-size:10px;display:block}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  td{padding:7px 10px;border-bottom:1px solid var(--line)}
+  td:first-child{color:var(--mut);width:180px}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>KIỂM TRA FONT THƯ PHÁP VIỆT</h1>
+  <label class="btn">Chọn file font<input type="file" id="f" accept=".ttf,.otf,.woff,.woff2"></label>
+  <span class="hint">hoặc kéo thả .ttf / .otf / .woff2 vào trang · <b id="fname">chưa có font</b></span>
+</header>
+
+<main>
+  <div class="verdict" id="verdict">Thả font vào để kiểm tra.</div>
+
+  <section>
+    <h2>1 · Bảy tên môn phái</h2>
+    <div class="names tf">
+      <span>Toái Mộng</span><span>Thần Tương</span><span>Cửu Linh</span>
+      <span>Huyết Hà</span><span>Tố Vẫn</span><span>Long Ngâm</span><span>Thiết Y</span>
+    </div>
+  </section>
+
+  <section>
+    <h2>2 · Mô phỏng trên thanh cờ (2 dòng, cỡ thật)</h2>
+    <div class="banner-row" id="flags"></div>
+  </section>
+
+  <section>
+    <h2>3 · Ký tự nguy hiểm — đỏ = font thiếu glyph</h2>
+    <div class="glyphs tf" id="glyphs"></div>
+  </section>
+
+  <section>
+    <h2>4 · Số &amp; nhãn giao diện (nếu khó đọc → dùng font phụ cho phần này)</h2>
+    <div class="sizes tf">
+      <div style="font-size:13px">Tại vị 128 ngày · Thắng 47/52 trận<small>13px — nhãn nhỏ</small></div>
+      <div style="font-size:20px">Vương đương nhiệm: Lăng Thiên Vũ<small>20px — tên vương</small></div>
+      <div style="font-size:32px">0123456789<small>32px — chữ số</small></div>
+      <div style="font-size:24px;letter-spacing:2px">KHIÊU CHIẾN<small>24px — nút đỏ, chữ hoa có dấu</small></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>5 · Thông tin file</h2>
+    <table id="meta"><tr><td>Trạng thái</td><td>—</td></tr></table>
+  </section>
+</main>
+
+<script>
+const NAMES = ["Toái Mộng","Thần Tương","Cửu Linh","Huyết Hà","Tố Vẫn","Long Ngâm","Thiết Y"];
+const COLORS = ["#9B8BE8","#5FC8F5","#B96BE8","#FF4A55","#4FE8A8","#6FB0FF","#E8C25F"];
+// ky tu VN hay vo o font TQ/Nhat viet hoa: dau tren nguyen am da co dau san
+const RISKY = "ế ề ể ễ ệ ấ ầ ẩ ẫ ậ ắ ằ ẳ ẵ ặ ố ồ ổ ỗ ộ ớ ờ ở ỡ ợ ứ ừ ử ữ ự ỳ ỷ ỹ ỵ đ Đ ă â ê ô ơ ư Ẳ Ộ Ữ".split(" ");
+
+const $ = s => document.querySelector(s);
+
+$('#flags').innerHTML = NAMES.map((n,i) => {
+  const [a,b] = n.split(" ");
+  return `<div class="flag tf" style="border:1px solid ${COLORS[i]}55;box-shadow:inset 0 0 30px ${COLORS[i]}22">
+    <div style="font-size:19px;color:${COLORS[i]}">${a}<br>${b||""}</div></div>`;
+}).join("");
+
+function measure(ch, family){
+  const c = document.createElement('canvas').getContext('2d');
+  c.font = `40px ${family}`;
+  return c.measureText(ch).width;
+}
+
+function check(){
+  const box = $('#glyphs'); box.innerHTML = '';
+  let missing = 0;
+  // neu font thieu glyph, trinh duyet fallback -> chieu rong trung khop font he thong
+  RISKY.forEach(ch => {
+    const w1 = measure(ch, "'TestFont'");
+    const w2 = measure(ch, "'__NoSuchFont__'");
+    const base = measure("x", "'TestFont'");
+    const bad = base > 0 && Math.abs(w1 - w2) < 0.05 && w1 === w2;
+    if (bad) missing++;
+    box.insertAdjacentHTML('beforeend',
+      `<div class="g${bad?' bad':''}"><b>${ch}</b><i>${bad?'THIẾU':'ok'}</i></div>`);
+  });
+  const v = $('#verdict');
+  if (missing === 0){
+    v.className = 'verdict ok';
+    v.textContent = '✓ Font có đủ dấu tiếng Việt. Vẫn nhìn mục 1 và 2 bằng mắt — dấu có thể "có" nhưng đè lên nhau hoặc lệch.';
+  } else {
+    v.className = 'verdict bad';
+    v.textContent = `✗ Thiếu ${missing}/${RISKY.length} ký tự. Font này KHÔNG dùng được cho tên môn phái. Tìm font khác.`;
+  }
+}
+
+function load(file){
+  const url = URL.createObjectURL(file);
+  const ff = new FontFace('TestFont', `url(${url})`);
+  ff.load().then(f => {
+    document.fonts.add(f);
+    $('#fname').textContent = file.name;
+    $('#meta').innerHTML = [
+      ['Tên file', file.name],
+      ['Dung lượng', (file.size/1024).toFixed(0) + ' KB' +
+        (file.size > 300*1024 ? '  ⚠ nên nén sang .woff2 (giảm ~70%)' : '  ✓ ổn cho web')],
+      ['Định dạng', file.name.split('.').pop().toLowerCase() +
+        (/woff2$/i.test(file.name) ? '  ✓ tối ưu web' : '  ⚠ chuyển sang .woff2 trước khi dùng')],
+      ['Nạp font', '✓ trình duyệt đọc được']
+    ].map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
+    setTimeout(check, 60);
+  }).catch(e => {
+    $('#verdict').className = 'verdict bad';
+    $('#verdict').textContent = '✗ Trình duyệt không nạp được file này: ' + e.message;
+  });
+}
+
+$('#f').onchange = e => e.target.files[0] && load(e.target.files[0]);
+document.addEventListener('dragover', e => e.preventDefault());
+document.addEventListener('drop', e => { e.preventDefault(); e.dataTransfer.files[0] && load(e.dataTransfer.files[0]); });
+</script>
+</body>
+</html>

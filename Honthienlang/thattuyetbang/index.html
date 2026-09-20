@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Thất Tuyệt Bảng</title>
+<style>
+/* ══════════════════════════════════════════════════════════════
+   THẤT TUYỆT BẢNG — prototype
+
+   TƯ LIỆU CẦN THẢ VÀO (đúng tên là tự chạy, không phải sửa code):
+     assets/video/bg_loop.mp4       nền động — ĐÃ CÓ
+     assets/img/poster.jpg          ảnh dự phòng khi video chưa tải — ĐÃ CÓ
+     assets/img/sect_<id>.png       ảnh nhân vật trong popup, tỉ lệ 3:4
+                                    (không có .png thì tự tìm .jpg)
+     assets/fonts/VNI-OngdoHL.ttf   thư pháp — ĐÃ CÓ
+
+   7 mã <id>: toai_mong · than_tuong · cuu_linh · huyet_ha
+              to_van · long_ngam · thiet_y
+
+   FONT: --font-cal là bảng mã VNI, chỉ dùng cho chuỗi qua VNI.to() — xem vni.js
+         --font-title / --font-ui là Unicode, dùng cho số và nhãn
+   ══════════════════════════════════════════════════════════════ */
+
+/* Font thư pháp — BẢNG MÃ VNI-Windows, KHÔNG phải Unicode.
+   Chỉ dùng --font-cal cho chuỗi đã đi qua VNI.to(). Xem vni.js. */
+@font-face{
+  font-family:'VNIOngdo';
+  src:url('assets/fonts/VNI-OngdoHL.ttf') format('truetype');
+  font-display:swap;
+}
+/* Bút lông Hán tự — không có file thì trình duyệt bỏ qua, rơi về font máy */
+@font-face{
+  font-family:'MaShanZheng';
+  src:url('assets/fonts/MaShanZheng-Regular.ttf') format('truetype');
+  font-display:swap;
+}
+
+/* ── Tên thành viên: mỗi hệ chữ một font, do VNI.rich() cắt đoạn ──
+   fs-v Việt/Latin · fs-h Hán/Nhật · fs-u còn lại (Hàn, Kirin, emoji…) */
+.fs-v{ font-family:var(--font-cal) }
+.fs-h{ font-family:var(--font-han); font-size:.86em; letter-spacing:.04em }
+.fs-u{ font-family:var(--font-title) }
+
+:root{
+  --ar: 16 / 9;                        /* khớp video nền 1920×1080 */
+  --font-cal: 'VNIOngdo', "Playfair Display", serif;   /* CHỈ với VNI.to() */
+  /* Hán tự: thả MaShanZheng-Regular.ttf vào assets/fonts/ là tự dùng bút lông,
+     chưa có thì rơi về Khải thư / Tống thể sẵn trên máy. */
+  --font-han: 'MaShanZheng', 'KaiTi', 'STKaiti', 'FangSong', 'STFangsong',
+              'SimSun', 'Songti SC', serif;
+  --font-title: "Playfair Display", "Noto Serif", Cambria, serif;
+  --font-ui: "Segoe UI", system-ui, sans-serif;
+  --ink: #eef3fa;
+  --mut: #9fb0c4;
+}
+
+*{box-sizing:border-box; margin:0; padding:0}
+html,body{height:100%; background:#05070c; overflow:hidden}
+body{font-family:var(--font-ui); color:var(--ink); -webkit-tap-highlight-color:transparent}
+
+/* ── Khung sân khấu: object-fit cover nhưng con bên trong vẫn dùng % ── */
+#stage{
+  position:fixed; inset:0; overflow:hidden;
+  touch-action:pan-y pinch-zoom;      /* vuốt ngang để script tự xử lý (xem §7) */
+}
+
+#frame{
+  position:absolute; top:50%; left:50%;
+  translate:-50% -50%;
+  /* Màn dọc cắt mất cờ hai bên → script đẩy khung ngang bằng transform (§7).
+     HAI CÁI BẪY đã vấp, đừng sửa về:
+       · gộp calc(-50% + …) vào translate → Chrome nuốt mất phần px
+       · để transform:translateX(var(--pan)) → transition không chịu chạy
+         khi giá trị đi qua custom property. JS ghi thẳng px vào đây. */
+  transform:translateX(0px);
+  transition:transform .45s cubic-bezier(.2,.9,.3,1);
+  aspect-ratio: var(--ar);
+  width:100%;
+  container-type: size;               /* mở khoá đơn vị cqw → mọi thứ scale đều */
+}
+#frame.drag{ transition:none }        /* đang kéo tay thì bám ngón, không trễ */
+@media (max-aspect-ratio: 16/9){ #frame{ width:auto; height:100% } }
+@media (prefers-reduced-motion: reduce){ #frame{ transition:none } }
+
+#plate{position:absolute; inset:0; width:100%; height:100%; object-fit:fill}
+
+/* ── Màn tối khi focus 1 phái ── */
+#dim{
+  position:absolute; inset:-10%;
+  background:#04060b; opacity:0;
+  transition:opacity .5s ease; pointer-events:none;
+}
+#stage[data-focus] #dim{opacity:.68}   /* popup trong suốt 70% → nền cần tối hơn */
+
+/* ── Đốm sáng rọi lên bóng nhân vật (thay cho PNG cutout) ── */
+.spot{
+  position:absolute; width:30cqw; aspect-ratio:1/1.15;
+  translate:-50% -50%;
+  background:radial-gradient(closest-side, var(--g) 0%, transparent 72%);
+  mix-blend-mode:screen; opacity:0;
+  transition:opacity .55s ease; pointer-events:none;
+  filter:blur(.6cqw);
+}
+.spot.on{opacity:.5}
+
+/* ══ THANH CỜ ══════════════════════════════════════════════════ */
+.banner{
+  position:absolute; border:0; padding:0; background:none;
+  cursor:pointer; transform-origin:50% 0;
+  animation:sway var(--dur) ease-in-out var(--del) infinite alternate;
+  transition:filter .4s ease, opacity .4s ease;
+}
+@keyframes sway{
+  from{ transform:rotate(-1.4deg) }
+  to  { transform:rotate(1.4deg) }
+}
+@media (prefers-reduced-motion: reduce){ .banner{animation:none} }
+
+/* nới vùng chạm cho điện thoại — cờ chỉ rộng ~42px, chuẩn tối thiểu là 44px */
+.banner::before{ content:""; position:absolute; inset:-8% -25% }
+
+.banner .silk{
+  position:absolute; inset:0;
+  clip-path:polygon(0 0, 100% 0, 100% 90%, 50% 100%, 0 90%);
+  background:
+    linear-gradient(100deg, #ffffff18 0 12%, #0000 14% 86%, #00000030 88% 100%),
+    repeating-linear-gradient(90deg, #ffffff0a 0 .12cqw, #0000 .12cqw .38cqw),
+    linear-gradient(180deg,
+      color-mix(in srgb, var(--c) 88%, #000) 0%,
+      color-mix(in srgb, var(--c) 55%, #05080f) 55%,
+      color-mix(in srgb, var(--c) 30%, #05080f) 100%);
+  box-shadow:
+    inset 0 0 1.4cqw #00000070,
+    0 .3cqw 1.2cqw #00000055;
+  transition:box-shadow .4s ease, filter .4s ease;
+}
+.banner .edge{
+  position:absolute; inset:0;
+  clip-path:polygon(0 0, 100% 0, 100% 90%, 50% 100%, 0 90%);
+  border:.09cqw solid color-mix(in srgb, var(--g) 55%, transparent);
+  opacity:.75; transition:opacity .4s ease;
+  mask:linear-gradient(180deg,#000 0 70%, #0006 100%);
+}
+.banner .inner{
+  position:relative; height:100%;
+  display:flex; flex-direction:column; align-items:center;
+  padding:.75cqw .3cqw 1.5cqw;
+}
+.banner .em{
+  width:1.55cqw; height:1.55cqw; margin-bottom:.55cqw;
+  fill:none; stroke:var(--g); stroke-width:1.5;
+  filter:drop-shadow(0 0 .35cqw var(--g));
+  transition:filter .4s ease, transform .4s ease;
+}
+.banner .nm{
+  font-family:var(--font-cal);         /* nội dung do VNI.to() sinh ra */
+  font-size:1.24cqw; line-height:1.22; text-align:center;
+  color:color-mix(in srgb, var(--g) 35%, #fff);
+  text-shadow:0 0 .5cqw #000c, 0 0 1.1cqw color-mix(in srgb,var(--c) 70%, transparent);
+  letter-spacing:.02em;
+}
+.banner .tassel{                       /* tua rủ dưới chóp cờ */
+  position:absolute; left:50%; bottom:-.9cqw; translate:-50% 0;
+  width:.12cqw; height:.9cqw;
+  background:linear-gradient(180deg, var(--g), transparent);
+  opacity:.6;
+}
+
+/* trạng thái */
+.banner:hover .silk, .banner.act .silk{
+  box-shadow:
+    inset 0 0 1.4cqw #00000050,
+    0 0 2.2cqw color-mix(in srgb, var(--g) 70%, transparent),
+    0 0 5cqw color-mix(in srgb, var(--g) 30%, transparent);
+  filter:brightness(1.35) saturate(1.2);
+}
+.banner:hover .em, .banner.act .em{ transform:scale(1.12); filter:drop-shadow(0 0 .8cqw var(--g)) }
+.banner:hover .edge, .banner.act .edge{ opacity:1 }
+.banner:focus-visible{ outline:.15cqw solid var(--g); outline-offset:.3cqw }
+
+#stage[data-focus] .banner:not(.act){ opacity:.28; filter:grayscale(.5) }
+
+/* nhịp gợi ý: máy cảm ứng tự nháy luân phiên, và khi bấm chấm chỉ báo (§7) */
+.banner.hint .silk{ animation:hint 1.5s ease-out }
+@keyframes hint{
+  0%,100%{ box-shadow:inset 0 0 1.4cqw #00000070 }
+  45%{ box-shadow:inset 0 0 1.4cqw #00000050, 0 0 2.6cqw color-mix(in srgb,var(--g) 75%, transparent) }
+}
+
+/* ══ POPUP ═════════════════════════════════════════════════════ */
+#pop{
+  position:absolute; display:flex; gap:0;
+  /* KHÔNG dùng max-width: cắt bề ngang sẽ bóp méo tỉ lệ bên trong.
+     Màn quá hẹp thì place() thu nhỏ đều cả khối bằng --fit. */
+  width:60cqw; opacity:0; pointer-events:none;
+  translate:0 1cqw; scale:calc(var(--fit, 1) * .975);
+  transition:opacity .4s ease, translate .4s cubic-bezier(.2,.9,.3,1),
+             scale .4s cubic-bezier(.2,.9,.3,1);
+  padding:1.05cqw;                        /* dải lụa bồi giữa 2 nét viền */
+  border:.1cqw solid rgb(6 8 11 / .85);   /* nét mực ngoài */
+  border-radius:.18cqw;
+  /* dải lụa bồi: xám mực ngả ấm, bán trong suốt ~50% */
+  background:
+    linear-gradient(152deg, rgb(46 44 38 / .50), rgb(26 26 24 / .54));
+  box-shadow:
+    0 1.8cqw 6cqw #000b,                                        /* đổ bóng */
+    0 0 0 .025cqw color-mix(in srgb, var(--g) 34%, transparent),/* chỉ kim */
+    inset 0 0 2.2cqw #00000055;                                 /* mực loang mép */
+  backdrop-filter:blur(1.1cqw) saturate(.8);
+}
+#pop.open{ opacity:1; pointer-events:auto; translate:0 0; scale:var(--fit, 1) }
+
+/* nét chỉ kim trong — khung kép kiểu bìa sách cổ */
+#pop::before{
+  content:""; position:absolute; inset:.82cqw; z-index:3; pointer-events:none;
+  border:.05cqw solid #e2d3ad;
+  opacity:.5;
+}
+/* mực loang vào 4 góc giấy */
+#pop::after{
+  content:""; position:absolute; inset:0; z-index:0; pointer-events:none;
+  border-radius:inherit;
+  background:
+    radial-gradient(42% 52% at 0%   0%,   #000000a8, transparent 72%),
+    radial-gradient(42% 52% at 100% 0%,   #00000096, transparent 72%),
+    radial-gradient(42% 52% at 0%   100%, #00000096, transparent 72%),
+    radial-gradient(42% 52% at 100% 100%, #000000a8, transparent 72%);
+}
+/* 4 góc như ý — mảnh, ngả ngà, không phát sáng */
+#pop .orn{ position:absolute; inset:.5cqw; z-index:4; pointer-events:none }
+#pop .orn svg{
+  position:absolute; width:2.9cqw; height:2.9cqw;
+  fill:none; stroke:color-mix(in srgb, var(--g) 22%, #e6d7b2);
+  stroke-width:1.8; stroke-linecap:round;
+  opacity:.85;
+}
+#pop .orn .th{ stroke-width:.8; opacity:.5 }
+#pop .orn .dot{ fill:color-mix(in srgb, var(--g) 30%, #e6d7b2); stroke:none; opacity:.8 }
+#pop .orn svg:nth-child(1){ left:0;  top:0 }
+#pop .orn svg:nth-child(2){ right:0; top:0;    rotate:90deg }
+#pop .orn svg:nth-child(3){ right:0; bottom:0; rotate:180deg }
+#pop .orn svg:nth-child(4){ left:0;  bottom:0; rotate:270deg }
+
+/* cột trái: hình / video môn phái */
+#pop .art{
+  position:relative; z-index:1; flex:0 0 23cqw; aspect-ratio:3/4;
+  background:linear-gradient(160deg,
+    color-mix(in srgb,var(--c) 34%, #0a0d14),
+    color-mix(in srgb,var(--c) 7%, #080b11));
+  overflow:hidden;
+}
+#pop .art img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover}
+#pop .art::after{
+  content:""; position:absolute; inset:0;
+  background:linear-gradient(90deg, transparent 58%, rgb(8 12 20 / .92) 100%);
+}
+#pop .art .ph{                        /* chỗ giữ chỗ khi chưa có ảnh */
+  position:absolute; inset:0; display:grid; place-content:center; gap:.5cqw;
+  text-align:center; color:#ffffff5c; font-size:.98cqw; letter-spacing:.06em;
+}
+#pop .art .ph svg{width:3.5cqw; height:3.5cqw; margin:0 auto; stroke:#ffffff40; fill:none; stroke-width:1.4}
+
+/* cột phải: thông tin */
+#pop .info{
+  position:relative; z-index:1; flex:1;
+  padding:2.2cqw 2.4cqw 2.1cqw; display:flex; flex-direction:column;
+  background:linear-gradient(100deg, rgb(8 11 17 / .44), rgb(8 11 17 / .22));
+}
+#pop .sect{
+  display:flex; align-items:center; gap:.75cqw;
+  font-size:.95cqw; letter-spacing:.28em; text-transform:uppercase; color:var(--g);
+}
+#pop .sect svg{width:1.35cqw; height:1.35cqw; stroke:var(--g); fill:none; stroke-width:1.6}
+#pop .lbl{ font-size:.9cqw; letter-spacing:.3em; color:var(--mut); margin:1.5cqw 0 .4cqw }
+#pop .king{
+  font-family:var(--font-cal); font-size:3.9cqw; line-height:1.05;
+  color:#fff; text-shadow:0 .08cqw .5cqw #000c, 0 0 2.2cqw color-mix(in srgb,var(--g) 60%, transparent);
+}
+#pop .rule{ height:.09cqw; margin:1.55cqw 0; background:linear-gradient(90deg, var(--g), transparent) }
+#pop .stats{ display:flex; gap:3.2cqw }
+#pop .stats b{ display:block; font-family:var(--font-title); font-size:2.6cqw; line-height:1; color:#fff;
+  text-shadow:0 .08cqw .5cqw #000a }
+#pop .stats span{ font-size:.9cqw; letter-spacing:.13em; color:var(--mut) }
+#pop .cta{
+  margin-top:auto; align-self:flex-start;
+  font-family:var(--font-title); font-size:1.4cqw; letter-spacing:.22em;
+  color:#fff; padding:1.15cqw 3.1cqw; border:0; border-radius:.25cqw; cursor:pointer;
+  background:linear-gradient(180deg,#c8202c,#7e0f18);
+  box-shadow:0 .35cqw 1.4cqw #c8202c55, inset 0 .08cqw 0 #ff8a8a55;
+  transition:transform .18s ease, box-shadow .28s ease, filter .28s ease;
+}
+#pop .cta:hover{ transform:translateY(-.12cqw); filter:brightness(1.15);
+  box-shadow:0 .6cqw 2.4cqw #ff2e3e70, inset 0 .08cqw 0 #ffb0b055 }
+#pop .cta:active{ transform:translateY(.05cqw) }
+#pop .x{
+  position:absolute; top:1.5cqw; right:1.7cqw; z-index:5;
+  width:2.2cqw; height:2.2cqw; border:0; border-radius:50%; cursor:pointer;
+  background:#ffffff12; color:#fffc; font-size:1.15cqw; line-height:1;
+}
+#pop .x:hover{ background:#ffffff22; color:#fff }
+
+/* ══ chân màn: chú thích + dải chấm, xếp chồng một cột ══
+   Xếp cùng một khối flex thay vì tự canh offset cho từng cái — khỏi phải
+   tính chúng có đè nhau không mỗi lần đổi chiều cao. */
+#foot{
+  position:fixed; left:50%; bottom:calc(2.5vh + env(safe-area-inset-bottom, 0px));
+  translate:-50% 0; z-index:20;
+  display:flex; flex-direction:column; align-items:center; gap:10px;
+  transition:opacity .4s;
+}
+#stage[data-focus] #foot{ opacity:0; pointer-events:none }
+
+#tip{
+  font-size:clamp(10px,1.4vh,13px); letter-spacing:.2em; color:#ffffff55;
+  text-transform:uppercase; pointer-events:none;
+  white-space:nowrap;                 /* để xuống dòng là đè lên dải chấm */
+  text-shadow:0 1px 3px #000a;        /* mặt nước phía sau rất sáng */
+}
+
+/* ══ dải chấm chỉ báo — chỉ hiện khi khung bị cắt hai bên (màn dọc) ══ */
+#nav{
+  display:none; align-items:center;
+  padding:0 6px; border-radius:999px;
+  background:#05070cb3; backdrop-filter:blur(7px) saturate(.9);
+  box-shadow:inset 0 0 0 1px #ffffff14;
+}
+#stage.pannable #nav{ display:flex }
+
+#nav button{
+  width:40px; height:44px;            /* vùng chạm đủ chuẩn, chấm bên trong nhỏ */
+  border:0; padding:0; background:none; cursor:pointer;
+  display:grid; place-content:center; -webkit-tap-highlight-color:transparent;
+}
+#nav button i{
+  display:block; width:8px; height:8px; border-radius:50%;
+  background:color-mix(in srgb, var(--g) 42%, transparent);
+  box-shadow:0 0 0 1px #ffffff26;
+  transition:width .3s ease, height .3s ease, background .3s ease, box-shadow .3s ease;
+}
+#nav button.on i{
+  width:12px; height:12px;
+  background:var(--g);
+  box-shadow:0 0 9px var(--g), 0 0 0 1px #ffffff40;
+}
+#nav button:focus-visible{ outline:2px solid var(--g); outline-offset:-4px; border-radius:50% }
+
+/* ── nạp ảnh thủ công khi chưa có file ── */
+#load{
+  position:fixed; inset:0; display:grid; place-content:center; gap:14px;
+  background:#05070ce8; text-align:center; z-index:50; padding:24px;
+}
+#load h2{font-family:var(--font-title); font-size:22px; font-weight:500; color:#E8C25F; letter-spacing:.1em}
+#load p{color:var(--mut); font-size:13px; line-height:1.8; max-width:440px}
+#load code{background:#141b26; padding:2px 7px; border-radius:4px; color:#9ecbff; font-size:12px}
+#load label{background:#1b222c; border:1px solid #2a3340; padding:9px 18px; border-radius:7px;
+  cursor:pointer; justify-self:center; font-size:13px}
+#load label:hover{border-color:#E8C25F}
+#load input{display:none}
+</style>
+</head>
+<body>
+
+<div id="stage">
+  <div id="frame">
+    <img id="plate" alt="Thất Tuyệt Bảng">
+    <div id="dim"></div>
+    <div id="spots"></div>
+    <div id="banners"></div>
+
+    <div id="pop">
+      <button class="x" aria-label="Đóng">✕</button>
+      <div class="art"></div>
+      <div class="info"></div>
+      <!-- viền thuỷ mặc: 4 góc như ý, tô theo màu môn phái -->
+      <div class="orn" aria-hidden="true">
+        <svg viewBox="0 0 40 40"><path d="M39 2H10C5.6 2 2 5.6 2 10v29"/>
+          <path class="th" d="M39 8.6H13.2C10.3 8.6 8.6 10.3 8.6 13.2V39"/>
+          <path class="dot" d="M2.4 2.4h7.2L2.4 9.6z"/></svg>
+        <svg viewBox="0 0 40 40"><path d="M39 2H10C5.6 2 2 5.6 2 10v29"/>
+          <path class="th" d="M39 8.6H13.2C10.3 8.6 8.6 10.3 8.6 13.2V39"/>
+          <path class="dot" d="M2.4 2.4h7.2L2.4 9.6z"/></svg>
+        <svg viewBox="0 0 40 40"><path d="M39 2H10C5.6 2 2 5.6 2 10v29"/>
+          <path class="th" d="M39 8.6H13.2C10.3 8.6 8.6 10.3 8.6 13.2V39"/>
+          <path class="dot" d="M2.4 2.4h7.2L2.4 9.6z"/></svg>
+        <svg viewBox="0 0 40 40"><path d="M39 2H10C5.6 2 2 5.6 2 10v29"/>
+          <path class="th" d="M39 8.6H13.2C10.3 8.6 8.6 10.3 8.6 13.2V39"/>
+          <path class="dot" d="M2.4 2.4h7.2L2.4 9.6z"/></svg>
+      </div>
+    </div>
+  </div>
+  <div id="foot">
+    <div id="tip">Chọn một thanh cờ</div>
+    <nav id="nav" aria-label="Chuyển tới môn phái"></nav>
+  </div>
+</div>
+
+<div id="load">
+  <h2>THẤT TUYỆT BẢNG</h2>
+  <p>Chưa tìm thấy <code>assets/img/scene_clean.png</code>.<br>
+     Lưu ảnh nền (bản <b>đã xoá 7 thanh cờ</b>) vào đúng đường dẫn đó, hoặc chọn tạm bên dưới để xem thử.</p>
+  <label>Chọn ảnh nền<input type="file" id="pick" accept="image/*"></label>
+</div>
+
+<script src="vni.js"></script>
+<script>
+/* ══ 1 · Huy hiệu 7 phái (SVG nội tuyến, không cần file) ══════════ */
+const EM = {
+  toai_mong : '<path d="M15 3a9 9 0 1 0 6 15.7A10.5 10.5 0 0 1 15 3z"/>',
+  than_tuong: '<path d="M12 2c4 5 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 2-6 6-11z"/><path d="M12 13c1.4 1.6 2 2.5 2 3.6a2 2 0 1 1-4 0c0-1.1.6-2 2-3.6z"/>',
+  cuu_linh  : '<path d="M12 2c3.4 4.6 5 7 5 10a5 5 0 0 1-10 0c0-3 1.6-5.4 5-10z"/><path d="M4 15c2.4 1.6 4 3.6 4 6M20 15c-2.4 1.6-4 3.6-4 6"/>',
+  huyet_ha  : '<path d="M12 3l2.6 3.1 4 .5-1.4 3.8 1.4 3.8-4 .5L12 18l-2.6-3.3-4-.5L6.8 10.4 5.4 6.6l4-.5z"/><circle cx="12" cy="10.5" r="2.2"/>',
+  to_van    : '<path d="M12 21c-3.5 0-6-2.4-6-5.4 2.2 0 4.2.9 5.4 2.4M12 21c3.5 0 6-2.4 6-5.4-2.2 0-4.2.9-5.4 2.4"/><path d="M12 18.6c0-4 1.4-7 3.6-9.6-2.6.5-4.4 1.9-5.4 3.6M12 18.6c0-4-1.4-7-3.6-9.6 2.6.5 4.4 1.9 5.4 3.6"/><circle cx="12" cy="5" r="2"/>',
+  long_ngam : '<circle cx="12" cy="12" r="9"/><path d="M12 6c2.6 3.2 3.8 4.8 3.8 6.6a3.8 3.8 0 0 1-7.6 0C8.2 10.8 9.4 9.2 12 6z"/>',
+  thiet_y   : '<path d="M12 2.6l7.4 2.8v6.2c0 4.4-3 8.2-7.4 9.8-4.4-1.6-7.4-5.4-7.4-9.8V5.4z"/><path d="M9.3 12.2l2 2 3.6-3.9"/>'
+};
+
+/* ══ 2 · Toạ độ + dữ liệu (thay bằng API bot Discord sau) ═════════ */
+/* anchor.x dò tự động từ frame video (phân tích độ tối theo cột, dải y 52–80%).
+   banner.x = anchor.x − w/2 → cờ nằm chính giữa trên đầu nhân vật. */
+const SECTS = [
+  { id:"toai_mong",  name:"Toái Mộng",  c:"#7B6BC4", g:"#9B8BE8",
+    banner:{x:8.7,y:36.0,w:4.8,h:13.0},  anchor:{x:11.1,y:67.0},
+    king:"Dạ Vô Miên",   days:214, wins:38 },
+  { id:"than_tuong", name:"Thần Tương", c:"#2E6FA8", g:"#5FC8F5",
+    banner:{x:19.5,y:32.4,w:4.8,h:12.6}, anchor:{x:21.9,y:64.6},
+    king:"Lăng Tiêu Hàn", days:97,  wins:21 },
+  { id:"cuu_linh",   name:"Cửu Linh",   c:"#6A3FA0", g:"#B96BE8",
+    banner:{x:33.0,y:35.5,w:4.8,h:12.6}, anchor:{x:35.4,y:67.2},
+    king:"Mộ Dung Tuyết", days:45,  wins:12 },
+  { id:"huyet_ha",   name:"Huyết Hà",   c:"#A01F28", g:"#FF4A55",
+    banner:{x:45.9,y:28.0,w:5.2,h:13.4}, anchor:{x:48.5,y:65.7},
+    king:"Xích Vân Sát",  days:389, wins:76 },
+  { id:"to_van",     name:"Tố Vẫn",     c:"#1F7A5A", g:"#4FE8A8",
+    banner:{x:59.8,y:35.0,w:4.8,h:12.6}, anchor:{x:62.2,y:68.3},
+    king:"Liên Thanh Y",  days:132, wins:29 },
+  { id:"long_ngam",  name:"Long Ngâm",  c:"#2B5FA8", g:"#6FB0FF",
+    banner:{x:71.9,y:35.0,w:4.8,h:12.6}, anchor:{x:74.3,y:65.7},
+    king:"Hàn Giang Tuyết", days:68, wins:17 },
+  { id:"thiet_y",    name:"Thiết Y",    c:"#8A6A22", g:"#E8C25F",
+    banner:{x:85.6,y:35.0,w:4.8,h:12.6}, anchor:{x:88.0,y:66.2},
+    king:"Cương Bất Hoại", days:501, wins:94 }
+];
+
+const $ = s => document.querySelector(s);
+/* tên vương do API bot trả về = tên người dùng tự đặt → luôn escape */
+const esc = t => String(t ?? '').replace(/[&<>"]/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+const stage = $('#stage'), pop = $('#pop');
+/* quãng ngón đã trượt trong cử chỉ hiện tại — >THRESH thì coi là kéo, không phải bấm (§7) */
+let moved = 0;
+const THRESH = 8;
+const svg = p => `<svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+
+/* ══ 3 · Dựng cờ + đốm sáng ══════════════════════════════════════ */
+SECTS.forEach((s, i) => {
+  const sp = document.createElement('div');
+  sp.className = 'spot'; sp.id = 'spot-' + s.id;
+  sp.style.cssText = `left:${s.anchor.x}%; top:${s.anchor.y}%; --g:${s.g}`;
+  $('#spots').appendChild(sp);
+
+  const b = document.createElement('button');
+  b.className = 'banner'; b.dataset.id = s.id;
+  b.setAttribute('aria-label', `Môn phái ${s.name} — xem vương đương nhiệm`);
+  b.style.cssText = `left:${s.banner.x}%; top:${s.banner.y}%; `
+    + `width:${s.banner.w}%; height:${s.banner.h}%; `
+    + `--c:${s.c}; --g:${s.g}; --dur:${5.2 + i * .45}s; --del:${i * -.7}s`;
+  b.innerHTML = `<span class="silk"></span><span class="edge"></span><span class="tassel"></span>
+    <span class="inner">${svg(EM[s.id]).replace('<svg', '<svg class="em"')}
+      <span class="nm">${s.name.split(' ').map(VNI.rich).join('<br>')}</span></span>`;
+  $('#banners').appendChild(b);
+
+  b.addEventListener('pointerenter', () => { if (!open_) glow(s.id, true) });
+  b.addEventListener('pointerleave', () => { if (!open_) glow(s.id, false) });
+  b.addEventListener('click', () => { if (moved <= THRESH) show(s) });
+});
+
+function glow(id, on){
+  const sp = $('#spot-' + id);
+  if (sp) sp.classList.toggle('on', on);
+}
+
+/* ══ 4 · Popup ═══════════════════════════════════════════════════ */
+let open_ = null;
+
+function show(s){
+  if (open_ === s.id) return hide();
+  SECTS.forEach(x => glow(x.id, false));
+  document.querySelectorAll('.banner').forEach(b => b.classList.toggle('act', b.dataset.id === s.id));
+  glow(s.id, true);
+  open_ = s.id;
+  stage.dataset.focus = s.id;
+
+  pop.style.setProperty('--c', s.c);
+  pop.style.setProperty('--g', s.g);
+
+  /* Ảnh nhân vật: thử .png trước, không có thì .jpg, không có nữa thì hiện chỗ giữ chỗ.
+     Chỉ cần thả file vào assets/img/ đúng tên là hiện, không phải sửa code. */
+  pop.querySelector('.art').innerHTML =
+    `<img alt="${esc(s.name)}" hidden>
+     <div class="ph">${svg('<rect x="3" y="3" width="18" height="18" rx="2"/>'
+       + '<circle cx="8.5" cy="9" r="1.8"/><path d="m21 16-5-5L5 21"/>')}
+       sect_${s.id}.png</div>`;
+
+  const img = pop.querySelector('.art img');
+  const tries = [`assets/img/sect_${s.id}.png`, `assets/img/sect_${s.id}.jpg`];
+  let t = 0;
+  img.onload  = () => { img.hidden = false; pop.querySelector('.art .ph').remove() };
+  img.onerror = () => { if (t < tries.length) img.src = tries[t++] };
+  img.src = tries[t++];
+
+  pop.querySelector('.info').innerHTML = `
+    <div class="sect">${svg(EM[s.id])}${esc(s.name)}</div>
+    <div class="lbl">VƯƠNG ĐƯƠNG NHIỆM</div>
+    <div class="king">${VNI.rich(s.king)}</div>
+    <div class="rule"></div>
+    <div class="stats">
+      <div><b>${s.days}</b><span>NGÀY TẠI VỊ</span></div>
+      <div><b>${s.wins}</b><span>LƯỢT THỦ BẢNG</span></div>
+    </div>
+    <button class="cta">KHIÊU CHIẾN</button>`;
+
+  pop.querySelector('.cta').onclick = () =>
+    alert(`Gửi lời khiêu chiến tới ${s.king} — ${s.name}\n\n(nối vào API bot Discord ở đây)`);
+
+  place();
+  pop.classList.add('open');
+}
+
+/* Canh GIỮA MÀN HÌNH, không phải giữa khung nền.
+   Khung nền bị crop khi tỉ lệ màn khác 16:9, nên tâm khung ≠ tâm màn.
+   Phải lấy tâm của phần GIAO giữa khung và viewport.
+   Nếu popup vẫn cao hơn chỗ trống thì thu nhỏ đều bằng scale. */
+function place(){
+  /* Khung có thể đang bị đẩy ngang (§7). KHÔNG dùng getBoundingClientRect ở đây:
+     transform chạy trên compositor nên rect trả về vị trí CHƯA đẩy, popup sẽ
+     lệch đúng bằng quãng pan. Tự tính từ layout + pan hiện tại. */
+  const fw = $('#frame').offsetWidth, fh = $('#frame').offsetHeight;
+  const fr = { width: fw, height: fh,
+               left: (innerWidth - fw) / 2 + pan, top: (innerHeight - fh) / 2 };
+  const visL = Math.max(0, -fr.left),  visR = Math.min(fr.width,  innerWidth  - fr.left);
+  const visT = Math.max(0, -fr.top),   visB = Math.min(fr.height, innerHeight - fr.top);
+  const visW = visR - visL, visH = visB - visT;
+
+  pop.style.setProperty('--fit', 1);
+  const pw = pop.offsetWidth, ph = pop.offsetHeight;
+
+  const fit = Math.min(1, (visW * .94) / pw, (visH * .92) / ph);
+  pop.style.setProperty('--fit', +fit.toFixed(3));
+
+  pop.style.left = (visL + (visW - pw) / 2) / fr.width  * 100 + '%';
+  pop.style.top  = (visT + (visH - ph) / 2) / fr.height * 100 + '%';
+}
+
+addEventListener('resize', () => { measure(); if (open_) place() });
+
+function hide(){
+  open_ = null;
+  delete stage.dataset.focus;
+  pop.classList.remove('open');
+  document.querySelectorAll('.banner').forEach(b => b.classList.remove('act'));
+  SECTS.forEach(x => glow(x.id, false));
+}
+
+pop.querySelector('.x').onclick = hide;
+pop.addEventListener('click', e => e.stopPropagation());
+stage.addEventListener('click', e => {
+  if (moved > THRESH) return;                       /* vừa kéo khung, không phải bấm ra ngoài */
+  if (!e.target.closest('.banner') && !e.target.closest('#nav')) hide();
+});
+addEventListener('keydown', e => e.key === 'Escape' && hide());
+
+/* ══ 5 · Nạp nền: video > ảnh > chọn tay ═════════════════════════ */
+const plate = $('#plate');
+plate.onload  = () => $('#load').style.display = 'none';
+plate.onerror = () => {};                     /* thiếu ảnh vẫn thử video */
+plate.src = 'assets/img/poster.jpg';          /* khung đầu của video, hiện trong lúc video tải */
+useVideo();                                   /* video là nguồn chính, ảnh chỉ là dự phòng */
+
+function useVideo(){
+  const v = document.createElement('video');
+  v.muted = v.loop = v.autoplay = v.playsInline = true;
+  v.id = 'plate';
+  v.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:fill';
+  v.onloadeddata = () => {
+    ($('#plate') || plate).replaceWith(v);
+    $('#load').style.display = 'none';
+    v.play().catch(() => {});
+  };
+  v.src = 'assets/video/bg_loop.mp4';
+}
+
+$('#pick').onchange = e => {
+  const f = e.target.files[0]; if (!f) return;
+  plate.onerror = null;
+  plate.src = URL.createObjectURL(f);
+  $('#load').style.display = 'none';
+};
+
+/* ══ 6 · Không có hover (điện thoại) → cờ tự nhấp nháy luân phiên ══
+   Chỉ nháy những lá ĐANG trong tầm nhìn — màn dọc cắt mất 4/7 lá,
+   nháy lá ngoài màn thì người dùng không thấy gì. */
+if (matchMedia('(hover: none)').matches){
+  let i = 0;
+  setInterval(() => {
+    if (open_ || dragId !== null) return;
+    const vis = SECTS.filter(onScreen);
+    if (!vis.length) return;
+    flash(vis[i++ % vis.length].id);
+  }, 2200);
+}
+
+/* ══ 7 · Vuốt ngang khi khung 16:9 bị cắt (màn dọc) ══════════════
+   Màn dọc phủ kín chiều cao nên khung rộng hơn màn: iPhone 390px chỉ
+   thấy 26% khung, 4/7 lá cờ nằm ngoài. Cho kéo ngang + dải chấm nhảy
+   thẳng tới từng phái. Màn 16:9 trở lên không dư bề ngang → tắt hẳn. */
+const frame = $('#frame'), nav = $('#nav');
+let pan = 0, lim = 0, dragId = null;
+/* phái người dùng vừa chọn bằng chấm/phím mũi tên. Hai phái ngoài cùng không
+   bao giờ về được giữa màn (pan chạm mép) nên không thể suy ra từ vị trí —
+   phải nhớ. Kéo tay thì xoá, quay lại chấm theo lá cờ gần tâm nhất. */
+let pick = null;
+
+/* tâm lá cờ, tính theo px màn hình ở mức --pan hiện tại */
+const centerOf = s => (innerWidth - frame.offsetWidth) / 2 + pan
+  + (s.banner.x + s.banner.w / 2) / 100 * frame.offsetWidth;
+
+const onScreen = s => { const c = centerOf(s); return c > 0 && c < innerWidth };
+
+function setPan(v, smooth){
+  pan = Math.max(-lim, Math.min(lim, v));
+  frame.classList.toggle('drag', !smooth);
+  frame.style.transform = `translateX(${pan.toFixed(1)}px)`;
+  markDot();
+}
+
+/* đưa một phái về giữa màn: pan = W*(0.5 − tâm cờ tính theo tỉ lệ khung) */
+function panTo(s, i){
+  pick = i ?? null;
+  setPan(frame.offsetWidth * (.5 - (s.banner.x + s.banner.w / 2) / 100), true);
+}
+
+function flash(id){
+  const b = document.querySelector(`.banner[data-id="${id}"]`);
+  if (!b) return;
+  document.querySelectorAll('.banner').forEach(x => x.classList.remove('hint'));
+  void b.offsetWidth;                                  /* ép chạy lại animation */
+  b.classList.add('hint');
+  glow(id, true);
+  setTimeout(() => glow(id, false), 1400);
+}
+
+/* lá cờ gần tâm màn nhất */
+function nearest(){
+  let best = 0, bd = Infinity;
+  SECTS.forEach((s, i) => {
+    const d = Math.abs(centerOf(s) - innerWidth / 2);
+    if (d < bd){ bd = d; best = i }
+  });
+  return best;
+}
+
+function markDot(){
+  if (lim <= 1) return;
+  const best = pick ?? nearest();
+  [...nav.children].forEach((d, i) => {
+    d.classList.toggle('on', i === best);
+    d.setAttribute('aria-current', i === best ? 'true' : 'false');
+  });
+}
+
+/* bật/tắt theo tỉ lệ màn — gọi lại mỗi lần resize hoặc xoay máy */
+function measure(){
+  lim = Math.max(0, (frame.offsetWidth - innerWidth) / 2);
+  const on = lim > 1;
+  stage.classList.toggle('pannable', on);
+  $('#tip').textContent = on ? 'Vuốt ngang · chọn thanh cờ' : 'Chọn một thanh cờ';
+  setPan(pan, true);
+}
+
+SECTS.forEach(s => {
+  const d = document.createElement('button');
+  d.style.setProperty('--g', s.g);
+  d.setAttribute('aria-label', `Tới môn phái ${s.name}`);
+  d.innerHTML = '<i></i>';
+  d.addEventListener('click', () => { panTo(s, SECTS.indexOf(s)); flash(s.id) });
+  nav.appendChild(d);
+});
+
+/* KHÔNG dùng setPointerCapture: nó kéo luôn sự kiện click về #stage,
+   lá cờ sẽ không nhận được cú bấm nữa. Nghe move/up ở window là đủ. */
+let x0 = 0, p0 = 0;
+
+stage.addEventListener('pointerdown', e => {
+  moved = 0;
+  if (lim <= 1 || open_ || e.target.closest('#nav')) return;
+  dragId = e.pointerId; x0 = e.clientX; p0 = pan;
+});
+
+addEventListener('pointermove', e => {
+  if (e.pointerId !== dragId) return;
+  const d = e.clientX - x0;
+  moved = Math.max(moved, Math.abs(d));
+  pick = null;                                         /* kéo tay → chấm bám vị trí thật */
+  setPan(p0 + d, false);
+});
+
+const endDrag = e => {
+  if (e.pointerId !== dragId) return;
+  dragId = null;
+  setPan(pan, true);                                   /* trả lại hiệu ứng mượt */
+  /* click bắn ngay sau pointerup nên timeout 0 chạy SAU nó: cú click của cử chỉ
+     vừa rồi vẫn bị chặn, còn click sau đó (Enter trên cờ đang focus, trình đọc
+     màn hình — không có pointerdown đi kèm) thì không dính moved cũ. */
+  setTimeout(() => { moved = 0 }, 0);
+};
+addEventListener('pointerup', endDrag);
+addEventListener('pointercancel', endDrag);
+
+/* bàn phím: mũi tên trái/phải nhảy giữa các phái */
+addEventListener('keydown', e => {
+  if (lim <= 1 || open_) return;
+  if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+  const cur = pick ?? nearest();
+  const nx = Math.max(0, Math.min(SECTS.length - 1, cur + (e.key === 'ArrowRight' ? 1 : -1)));
+  panTo(SECTS[nx], nx); flash(SECTS[nx].id);
+});
+
+measure();
+</script>
+</body>
+</html>
